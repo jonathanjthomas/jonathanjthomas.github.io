@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# jonathanjthomas.github.io
 
-## Getting Started
+My portfolio: a scroll-driven 3D journey built with Next.js (static export), Three.js and GSAP.
 
-First, run the development server:
+- **Light theme** — a sepia sketchbook: ink outlines, pencil hatching, hand-drawn UI.
+- **Dark theme** — a navy night: neon rims, bloom, extruded 3D UI.
+
+## Editing content
+
+Everything you read on the page lives in [`src/content.ts`](src/content.ts) — roles, education,
+publications, projects, links and the avatar's colours. Entries marked `PLACEHOLDER` are filler.
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `app/page.tsx` | Page markup, one block per section |
+| `app/globals.css` | Both themes and all layout |
+| `src/components/Stage.tsx` | Canvas + frame loop; maps scroll position to the 3D camera |
+| `src/components/Motion.tsx` | GSAP scroll animations for the DOM |
+| `src/three/engine.ts` | Renderer, camera choreography, bloom, adaptive quality |
+| `src/three/style.ts` | The sketch / neon shaders shared by every object |
+| `src/three/avatar.ts`, `worlds.ts` | The procedural 3D models |
+
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the static site into `out/`
+and publishes it to GitHub Pages.

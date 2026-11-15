@@ -1,39 +1,69 @@
 import type { Metadata, Viewport } from "next";
+import { Caveat, Fraunces, Instrument_Sans, Newsreader } from "next/font/google";
+import { site } from "@/content";
 import "./globals.css";
 
+const display = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const paper = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-paper",
+  display: "swap",
+  preload: false,
+});
+
+const hand = Caveat({
+  subsets: ["latin"],
+  variable: "--font-hand",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
-  title: "Jonathan J. Thomas | Coming Soon",
-  description: "Something big is coming soon...",
-  authors: [{ name: "Jonathan J. Thomas" }],
-  icons: {
-    icon: "/favicon.ico",
-  },
+  title: `${site.name} — ${site.title}`,
+  description: `${site.name} is an ${site.title} at Bayut & dubizzle. Experience, publications and projects.`,
+  authors: [{ name: site.name }],
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#efe3c8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1230" },
+  ],
 };
+
+// Runs before first paint so the right theme is there from the first frame.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark bg-black">
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${paper.variable} ${hand.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=BBH+Bartle&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="bg-black text-neutral-100 min-h-screen flex flex-col justify-center items-center antialiased select-none overflow-x-hidden">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
