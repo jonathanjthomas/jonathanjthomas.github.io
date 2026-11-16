@@ -3,7 +3,8 @@ import Pathway from "@/components/Pathway";
 import SideNav from "@/components/SideNav";
 import Stage from "@/components/Stage";
 import ThemeToggle from "@/components/ThemeToggle";
-import { education, projects, publications, site } from "@/content";
+import ProjectsHud from "@/components/ProjectsHud";
+import { about, education, projects, publications, site, speaking, toolbox } from "@/content";
 
 /** Words wrapped in masks so headings can rise into place. */
 function Split({ children }: { children: string }) {
@@ -47,14 +48,20 @@ export default function Home() {
       </svg>
 
       <Stage />
+      <div className="veil" aria-hidden="true">
+        <p>
+          <span>turning to</span>
+          <b data-veil-label />
+        </p>
+      </div>
       <Motion />
       <SideNav />
       <ThemeToggle />
 
       <main>
-        {/* ── 01 hello ─────────────────────────────────────────────── */}
-        <section id="hello" className="section hero" data-station>
-          <div className="col col--left" data-exit>
+        {/* ── hello ────────────────────────────────────────────────── */}
+        <section id="hello" data-label="Hello" className="section hero" data-station>
+          <div className="hero__inner" data-exit>
             <p className="eyebrow hero__in" style={{ "--d": "0.1s" } as React.CSSProperties}>
               <span className="eyebrow__n">01</span>
               {site.title} · {site.location}
@@ -79,15 +86,20 @@ export default function Home() {
               {site.intro}
             </p>
             <div className="hero__cta hero__in" style={{ "--d": "0.75s" } as React.CSSProperties}>
-              <a className="btn btn--primary" href="#experience">
+              <a className="btn btn--primary" href="#about">
                 Follow the path
               </a>
               <a className="btn" href="#contact">
                 Say hello
               </a>
             </div>
+            <ul className="hero__facts hero__in" style={{ "--d": "0.95s" } as React.CSSProperties}>
+              <li>Bayut &amp; dubizzle</li>
+              <li>First Class Honours, Heriot-Watt</li>
+              <li>Published at AAAI &amp; PRICAI</li>
+            </ul>
           </div>
-          <a className="scroll-cue hero__in" href="#experience" style={{ "--d": "1.2s" } as React.CSSProperties}>
+          <a className="scroll-cue hero__in" href="#about" style={{ "--d": "1.2s" } as React.CSSProperties}>
             <span>scroll</span>
             <svg viewBox="0 0 16 40" aria-hidden="true">
               <path d="M8 2v34M2 30l6 7 6-7" />
@@ -95,10 +107,50 @@ export default function Home() {
           </a>
         </section>
 
-        {/* ── 02 experience ────────────────────────────────────────── */}
-        <section id="experience" className="section" data-station>
+        {/* ── experience ────────────────────────────────────────────────── */}
+        <section id="about" data-label="About" className="section" data-station>
+          <div className="col col--right" data-exit>
+            <Eyebrow n="02">About</Eyebrow>
+            <h2 className="title" data-split>
+              <Split>A bit about</Split>
+              <span className="w">
+                <span>
+                  <em>me.</em>
+                </span>
+              </span>
+            </h2>
+            <div className="prose" data-stagger>
+              {about.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <dl className="facts" data-stagger>
+              {about.facts.map((f) => (
+                <div key={f.k}>
+                  <dt>{f.k}</dt>
+                  <dd>{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <aside className="now" data-reveal>
+              <span className="now__pin" aria-hidden="true" />
+              <p className="now__title">
+                Now <span>updated {about.nowUpdated}</span>
+              </p>
+              <ul>
+                {about.now.map((n) => (
+                  <li key={n.k}>
+                    <b>{n.k}</b> {n.v}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section id="experience" data-label="Experience" className="section" data-station>
           <div className="col col--left" data-exit>
-            <Eyebrow n="02">Experience</Eyebrow>
+            <Eyebrow n="03">Experience</Eyebrow>
             <h2 className="title" data-split>
               <Split>I&rsquo;m an ML Engineer at</Split>
               <span className="w">
@@ -122,10 +174,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 03 education ─────────────────────────────────────────── */}
-        <section id="education" className="section" data-station>
+        {/* ── education ────────────────────────────────────────────────── */}
+        <section id="education" data-label="Education" className="section" data-station>
           <div className="col col--right" data-exit>
-            <Eyebrow n="03">Education</Eyebrow>
+            <Eyebrow n="04">Education</Eyebrow>
             <h2 className="title" data-split>
               <Split>Graduated from</Split>
               <span className="w">
@@ -171,12 +223,46 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 04 publications ──────────────────────────────────────── */}
-        <section id="publications" className="section section--paper" data-station>
+        {/* ── publications ────────────────────────────────────────────────── */}
+        <section id="toolbox" data-label="Toolbox" className="section" data-station>
+          <div className="col col--left col--wide" data-exit>
+            <Eyebrow n="05">Toolbox</Eyebrow>
+            <h2 className="title" data-split>
+              <Split>The tools I</Split>
+              <span className="w">
+                <span>
+                  <em>reach</em>
+                </span>
+              </span>{" "}
+              <span className="w">
+                <span>
+                  <em>for.</em>
+                </span>
+              </span>
+            </h2>
+            <ul className="kit" data-stagger>
+              {toolbox.map((g) => (
+                <li key={g.group} className="kit__group card">
+                  <h3>{g.group}</h3>
+                  <p className="kit__note">{g.note}</p>
+                  <ul className="chips">
+                    {g.items.map((t) => (
+                      <li key={t} className="chip">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="publications" data-label="Publications" className="section section--paper" data-station>
           <div className="journal" data-exit>
             <header className="journal__head">
               <p className="journal__running" data-reveal>
-                <span>Vol. I</span>
+                <span>06 &middot; Vol. I</span>
                 <span>The Collected Papers of {site.name}</span>
                 <span>pp. 1–{publications.length}</span>
               </p>
@@ -231,9 +317,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 05 projects ──────────────────────────────────────────── */}
+        {/* ── projects ────────────────────────────────────────────────── */}
         <section
-          id="projects"
+          id="projects" data-label="Projects"
           className="section projects"
           data-station
           data-focus="-1"
@@ -241,7 +327,7 @@ export default function Home() {
         >
           <div className="projects__sticky">
             <div className="projects__intro">
-              <Eyebrow n="05">Projects</Eyebrow>
+              <Eyebrow n="07">Projects</Eyebrow>
               <h2 className="title" data-split>
                 <Split>A small universe of things I&rsquo;ve</Split>
                 <span className="w">
@@ -251,13 +337,21 @@ export default function Home() {
                 </span>
               </h2>
               <p className="lede" data-reveal>
-                Keep scrolling to travel from world to world. Hover one to land on it.
+                Scroll to travel from world to world, or use the controls below to step, see them all at once, or skip
+                ahead.
               </p>
             </div>
-            <p className="projects__hud" aria-hidden="true">
-              <span data-project-counter>01</span>
-              <span className="projects__hud-total">/ {String(projects.length).padStart(2, "0")}</span>
-            </p>
+            <div className="projects__all">
+              <p className="eyebrow">
+                <span className="eyebrow__n">{String(projects.length).padStart(2, "0")}</span>
+                projects, one map
+              </p>
+              <h2 className="title">
+                The whole <em>picture.</em>
+              </h2>
+              <p className="lede">Pick any world to fly back to it.</p>
+            </div>
+            <ProjectsHud count={projects.length} />
           </div>
           {/* shown instead of the 3D journey when WebGL isn't available */}
           <ul className="projects__list">
@@ -271,10 +365,38 @@ export default function Home() {
           </ul>
         </section>
 
-        {/* ── 06 contact ───────────────────────────────────────────── */}
-        <footer id="contact" className="section contact" data-station>
+        {/* ── contact ────────────────────────────────────────────────── */}
+        <section id="speaking" data-label="Speaking" className="section" data-station>
+          <div className="col col--left col--wide" data-exit>
+            <Eyebrow n="08">Speaking</Eyebrow>
+            <h2 className="title" data-split>
+              <Split>Talks, panels and</Split>
+              <span className="w">
+                <span>
+                  <em>workshops.</em>
+                </span>
+              </span>
+            </h2>
+            <ol className="posts" data-stagger>
+              {speaking.map((w) => (
+                <li key={w.title}>
+                  <a className="post" href={w.href}>
+                    <p className="post__meta">
+                      {w.date} <span aria-hidden="true">&middot;</span> {w.kind}
+                    </p>
+                    <h3 className="post__title">{w.title}</h3>
+                    <p className="post__excerpt">{w.excerpt}</p>
+                    <Arrow />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <footer id="contact" data-label="Contact" className="section contact" data-station>
           <div className="col col--left">
-            <Eyebrow n="06">Contact</Eyebrow>
+            <Eyebrow n="09">Contact</Eyebrow>
             <h2 className="title title--xl" data-split>
               <Split>Let&rsquo;s build something</Split>
               <span className="w">
@@ -284,13 +406,6 @@ export default function Home() {
               </span>
             </h2>
             <ul className="links" data-stagger>
-              <li>
-                <a href={`mailto:${site.links.email}`}>
-                  <span className="links__k">Email</span>
-                  <span className="links__v">{site.links.email}</span>
-                  <Arrow />
-                </a>
-              </li>
               <li>
                 <a href={site.links.linkedin}>
                   <span className="links__k">LinkedIn</span>
@@ -305,16 +420,9 @@ export default function Home() {
                   <Arrow />
                 </a>
               </li>
-              <li>
-                <a href={site.links.blog}>
-                  <span className="links__k">Blog</span>
-                  <span className="links__v">Read my notes</span>
-                  <Arrow />
-                </a>
-              </li>
             </ul>
             <p className="colophon">
-              © {new Date().getFullYear()} {site.name}. Drawn in pencil by day, lit in neon by night.
+              © {new Date().getFullYear()} {site.name}. Drawn in pencil, by day and by night.
               <a href="#hello">Back to the top ↑</a>
             </p>
           </div>

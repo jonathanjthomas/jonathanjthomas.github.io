@@ -20,21 +20,21 @@ export default function Motion() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
         gsap.from(el.querySelectorAll(".w > span"), {
-          yPercent: 115,
-          rotate: 4,
-          duration: 1.1,
-          ease: "power4.out",
-          stagger: 0.045,
+          yPercent: 110,
+          rotate: 2,
+          duration: 1.5,
+          ease: "expo.out",
+          stagger: 0.06,
           scrollTrigger: { trigger: el, start: "top 85%", once: true },
         });
       });
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.from(el, {
-          y: 44,
+          y: 28,
           autoAlpha: 0,
-          duration: 1,
-          ease: "power3.out",
+          duration: 1.4,
+          ease: "expo.out",
           delay: Number(el.dataset.reveal || 0),
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         });
@@ -42,11 +42,11 @@ export default function Motion() {
 
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((el) => {
         gsap.from(el.children, {
-          y: 36,
+          y: 24,
           autoAlpha: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.1,
+          duration: 1.3,
+          ease: "expo.out",
+          stagger: 0.12,
           scrollTrigger: { trigger: el, start: "top 86%", once: true },
         });
       });
@@ -54,11 +54,10 @@ export default function Motion() {
       gsap.utils.toArray<HTMLElement>("[data-exit]").forEach((el) => {
         const section = el.closest("section, footer") ?? el;
         gsap.to(el, {
-          y: -90,
+          y: -50,
           autoAlpha: 0,
-          scale: 0.96,
-          ease: "power1.in",
-          scrollTrigger: { trigger: section, start: "bottom 62%", end: "bottom 12%", scrub: 0.4 },
+          ease: "sine.in",
+          scrollTrigger: { trigger: section, start: "bottom 70%", end: "bottom 8%", scrub: 1.2 },
         });
       });
 
@@ -69,7 +68,7 @@ export default function Motion() {
           {
             strokeDashoffset: 0,
             ease: "none",
-            scrollTrigger: { trigger: path.closest("[data-draw-area]") ?? path, start: "top 75%", end: "bottom 60%", scrub: 0.5 },
+            scrollTrigger: { trigger: path.closest("[data-draw-area]") ?? path, start: "top 75%", end: "bottom 60%", scrub: 1.2 },
           },
         );
       });

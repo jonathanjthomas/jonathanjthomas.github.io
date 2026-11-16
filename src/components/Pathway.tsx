@@ -42,14 +42,14 @@ function Stop({ role }: { role: Role }) {
     }
     if (next) {
       gsap.set(el, { autoAlpha: 1 });
-      gsap.to(el, { height: "auto", duration: 0.7, ease: "power3.inOut", onComplete: done });
+      gsap.to(el, { height: "auto", duration: 0.9, ease: "expo.inOut", onComplete: done });
       gsap.fromTo(
         el.querySelectorAll("[data-item]"),
         { y: 18, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out", stagger: 0.05, delay: 0.18 },
+        { y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out", stagger: 0.07, delay: 0.3 },
       );
     } else {
-      gsap.to(el, { height: 0, autoAlpha: 0, duration: 0.5, ease: "power3.inOut", onComplete: done });
+      gsap.to(el, { height: 0, autoAlpha: 0, duration: 0.7, ease: "expo.inOut", onComplete: done });
     }
   };
 

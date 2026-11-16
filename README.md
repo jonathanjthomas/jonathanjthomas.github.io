@@ -2,13 +2,14 @@
 
 My portfolio: a scroll-driven 3D journey built with Next.js (static export), Three.js and GSAP.
 
-- **Light theme** — a sepia sketchbook: ink outlines, pencil hatching, hand-drawn UI.
-- **Dark theme** — a navy night: neon rims, bloom, extruded 3D UI.
+One sketchbook, two papers: ink on sepia in the light theme, chalk on navy in the dark theme.
+
+**Changing the design?** Read [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) first.
 
 ## Editing content
 
 Everything you read on the page lives in [`src/content.ts`](src/content.ts) — roles, education,
-publications, projects, links and the avatar's colours. Entries marked `PLACEHOLDER` are filler.
+about, experience, education, toolbox, publications, projects, speaking and links. Entries marked `PLACEHOLDER` are filler.
 
 ## Where things are
 
@@ -18,9 +19,9 @@ publications, projects, links and the avatar's colours. Entries marked `PLACEHOL
 | `app/globals.css` | Both themes and all layout |
 | `src/components/Stage.tsx` | Canvas + frame loop; maps scroll position to the 3D camera |
 | `src/components/Motion.tsx` | GSAP scroll animations for the DOM |
-| `src/three/engine.ts` | Renderer, camera choreography, bloom, adaptive quality |
-| `src/three/style.ts` | The sketch / neon shaders shared by every object |
-| `src/three/avatar.ts`, `worlds.ts` | The procedural 3D models |
+| `src/three/engine.ts` | Renderer, station layout, camera choreography |
+| `src/three/style.ts` | The pencil-sketch shaders shared by every object |
+| `src/three/worlds.ts`, `scenes.ts` | The procedural 3D set pieces |
 
 ## Develop
 

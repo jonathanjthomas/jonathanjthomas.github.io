@@ -72,8 +72,10 @@ export default function Stage() {
 
       if (engine.focus !== focus) {
         focus = engine.focus;
-        projectSection?.setAttribute("data-focus", String(focus));
-        if (counter) counter.textContent = String(Math.max(0, focus) + 1).padStart(2, "0");
+        const all = focus >= nodes.length;
+        projectSection?.setAttribute("data-focus", all ? "all" : String(focus));
+        nodes[0]?.parentElement?.classList.toggle("is-all", all);
+        if (counter && !all && focus >= 0) counter.textContent = String(focus + 1).padStart(2, "0");
       }
       const sc = engine.screens;
       for (let j = 0; j < nodes.length; j++) {
@@ -84,6 +86,7 @@ export default function Stage() {
           nodeState[j] = key;
           el.classList.toggle("is-on", on);
           el.classList.toggle("is-focus", j === focus && on);
+          el.tabIndex = on ? 0 : -1;
         }
         if (on) {
           const s = Math.min(1, Math.max(0.6, 9 / sc[j * 4 + 2]));
@@ -91,6 +94,76 @@ export default function Stage() {
         }
       }
     };
+
+    // travelling the projects journey without scrolling by hand:
+    // -1 = opening view, 0..n-1 = a world, n = the overview, "skip" = next section
+    const reduce = () => (reducedMotion ? "auto" : "smooth") as ScrollBehavior;
+    const goProject = (to: number | "skip") => {
+      const i = sections.findIndex((s) => s.id === "projects");
+      if (i < 0) return;
+      if (to === "skip") {
+        window.scrollTo({ top: tops[i + 1] ?? ends[i], behavior: reduce() });
+        return;
+      }
+      const u = (Math.max(-1, Math.min(nodes.length, to)) + 1) / (nodes.length + 1);
+      window.scrollTo({ top: tops[i] + u * (ends[i] - tops[i]) + 2, behavior: reduce() });
+    };
+    const onGo = (e: Event) => goProject((e as CustomEvent<number | "skip">).detail);
+    const nodeClicks = nodes.map((el, j) => {
+      const fn = (e: MouseEvent) => {
+        // a click on a world that isn't the current stop flies there
+        if (el.classList.contains("is-focus") || (e.target as HTMLElement).closest("a")) return;
+        goProject(j);
+      };
+      el.addEventListener("click", fn);
+      return fn;
+    });
+
+    // Anchor links. A hop to the neighbouring section is a smooth scroll; anything
+    // further (e.g. "Back to the top") would drag the camera through every scene
+    // in between, so the page is turned instead: veil in, jump, veil out.
+    const veil = document.querySelector<HTMLElement>(".veil");
+    const veilLabel = document.querySelector<HTMLElement>("[data-veil-label]");
+    let travelling = 0;
+    const travel = (id: string) => {
+      const target = sections.findIndex((s) => s.id === id);
+      if (target < 0) return;
+      history.replaceState(null, "", `#${id}`);
+      const here = state.f > 0.5 ? state.i + 1 : state.i;
+      if (reducedMotion || !veil) {
+        window.scrollTo({ top: tops[target] + 1, behavior: "auto" });
+        engine?.snap();
+        return;
+      }
+      if (Math.abs(target - here) <= 1) {
+        window.scrollTo({ top: tops[target] + 1, behavior: "smooth" });
+        return;
+      }
+      window.clearTimeout(travelling);
+      if (veilLabel) veilLabel.textContent = sections[target].dataset.label ?? id;
+      veil.classList.remove("is-leaving");
+      veil.classList.add("is-on");
+      travelling = window.setTimeout(() => {
+        window.scrollTo({ top: tops[target] + 1, behavior: "auto" });
+        read();
+        engine?.snap();
+        window.dispatchEvent(new Event("layoutchange"));
+        travelling = window.setTimeout(() => {
+          veil.classList.add("is-leaving");
+          veil.classList.remove("is-on");
+          travelling = window.setTimeout(() => veil.classList.remove("is-leaving"), 900);
+        }, 260);
+      }, 620);
+    };
+    const onAnchor = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = (e.target as HTMLElement).closest?.('a[href^="#"]');
+      const id = a?.getAttribute("href")?.slice(1);
+      if (!id || !document.getElementById(id)) return;
+      e.preventDefault();
+      travel(id);
+    };
+    const onTravel = (e: Event) => travel((e as CustomEvent<string>).detail);
 
     const onResize = () => {
       measure();
@@ -110,6 +183,9 @@ export default function Stage() {
     ro.observe(document.body);
     window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("project-go", onGo);
+    window.addEventListener("travel", onTravel);
+    document.addEventListener("click", onAnchor);
     document.addEventListener("visibilitychange", onVisibility);
 
     const mo = new MutationObserver(() => engine?.setTheme((root.dataset.theme as ThemeName) || "light"));
@@ -121,6 +197,7 @@ export default function Stage() {
         if (dead) return;
         engine = createEngine(canvas, {
           theme: (root.dataset.theme as ThemeName) || "light",
+          stations: sections.map((s) => s.id),
           projectCount: projects.length,
           reducedMotion,
         });
@@ -146,6 +223,11 @@ export default function Stage() {
       mo.disconnect();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("project-go", onGo);
+      window.removeEventListener("travel", onTravel);
+      document.removeEventListener("click", onAnchor);
+      window.clearTimeout(travelling);
+      nodes.forEach((el, j) => el.removeEventListener("click", nodeClicks[j]));
       document.removeEventListener("visibilitychange", onVisibility);
       engine?.dispose();
     };

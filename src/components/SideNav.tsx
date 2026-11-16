@@ -39,9 +39,8 @@ export default function SideNav() {
 
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    history.replaceState(null, "", `#${id}`);
+    // Stage decides how to get there: a smooth scroll next door, a page turn further away
+    window.dispatchEvent(new CustomEvent("travel", { detail: id }));
     setOpen(false);
   };
 
