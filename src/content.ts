@@ -10,14 +10,36 @@ export const site = {
   firstName: "Jonathan",
   title: "Machine Learning Engineer",
   location: "Dubai, UAE",
+  /** The hero heading: plain words, then the emphasised ending. */
+  headline: ["I build AI products for the UAE’s largest", "property marketplaces."],
   intro:
-    "I build and deploy AI systems for the UAE’s largest property and classifieds marketplaces — and research how language models can retrieve evidence and verify claims.",
+    "Graduate Machine Learning Engineer at Bayut & dubizzle. I also research how language models can retrieve evidence and verify claims.",
+  /** Three facts a visitor should see before scrolling. */
+  proof: [
+    { k: "AAAI & PRICAI", v: "Two papers on KG-RAG fact-checking" },
+    { k: "Watt Club Medal", v: "Heriot-Watt, 2025 · First Class Honours" },
+    { k: "ML Intern of the Month", v: "October 2025, then hired full-time" },
+  ],
   links: {
+    /** PLACEHOLDER — a public address. When set, the hero and contact offer "Email me". */
+    email: "",
+    /** PLACEHOLDER — a link to a CV / résumé PDF. Shown in Contact when set. */
+    cv: "",
+    /** PLACEHOLDER — Google Scholar profile. Shown in Contact when set. */
+    scholar: "",
     linkedin: "https://www.linkedin.com/in/jonathanjohnthomas/",
     github: "https://github.com/jonathanjthomas",
-    blog: "#", // PLACEHOLDER — no blog URL found
   },
 };
+
+/** Contact rows, in order. Rows whose href is empty are left out. */
+export const contactLinks = [
+  { k: "Email", v: "Write to me", href: site.links.email ? `mailto:${site.links.email}` : "" },
+  { k: "CV", v: "Download the PDF", href: site.links.cv },
+  { k: "LinkedIn", v: "Connect with me", href: site.links.linkedin },
+  { k: "GitHub", v: "See the code", href: site.links.github },
+  { k: "Scholar", v: "Read the papers", href: site.links.scholar },
+].filter((l) => l.href);
 
 /** Page order. Each id is a <section id> and a camera station in src/three/engine.ts. */
 export const sections = [

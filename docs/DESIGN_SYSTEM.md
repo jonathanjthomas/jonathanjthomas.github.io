@@ -591,13 +591,15 @@ recolours it.
 
 ## 10. The opening halo
 
-The first screen is a centred greeting inside a **knowledge graph that draws
-itself** (`createHalo` in `scenes.ts`) — a nod to the owner's research on
-knowledge-graph retrieval.
+The first screen leads with proof: who, where, what you build, two actions
+(`See selected work`, and `Email me` once `site.links.email` is set) and a
+written row of three facts (`site.proof`). Beside it, on the right, a
+**knowledge graph draws itself** (`createHalo` in `scenes.ts`) — a nod to the
+owner's research on knowledge-graph retrieval.
 
-- ~30 nodes sit on a loose elliptical band (`RX 7.4 × RY 4.5`) so the middle
-  of the frame stays empty for the text. The band never rotates, or its long
-  axis would sweep across the heading.
+- ~30 nodes sit on a loose band (`RX 7.4 × RY 4.5`) round a faceted core with
+  spokes. On desktop `setLayout(false)` squeezes the band into a near-circle
+  (`ring.scale 0.47 × 0.76`) that fits the right half of the frame (`lens[0] 0.5`).
 - **Intro, in three beats:** nodes pop in one after another round the ring
   (ease-out-back, 0.7s each), then the edges are drawn using
   `geometry.setDrawRange`, then red-pencil pulses start travelling along them.
@@ -606,10 +608,9 @@ knowledge-graph retrieval.
 - Line geometry is static. Don't animate line vertex positions every frame:
   the wobble shader hashes the position, so continuous movement turns the
   gentle shiver into noise.
-- On portrait screens the halo sits above the text (`lens[1]`) and
-  `setLayout(true)` shows a faceted core with spokes so it isn't an empty ring.
-- The DOM half is CSS-only (`.hero__in`, `rise`, `fade-up`, the `.scribble`
-  underline) so it animates before any JavaScript loads.
+- On portrait screens the halo sits above the text (`lens[1]`) at full width.
+- The DOM half is CSS-only (`.hero__in`, `rise`, `fade-up`) so it animates
+  before any JavaScript loads.
 
 Use this as the pattern for any future "intro" moment: staged, about three
 seconds, then settle into slow idle motion. Never loop the intro.

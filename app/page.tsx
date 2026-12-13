@@ -4,7 +4,7 @@ import TopNav from "@/components/TopNav";
 import Stage from "@/components/Stage";
 import ThemeToggle from "@/components/ThemeToggle";
 import ProjectsHud from "@/components/ProjectsHud";
-import { education, projects, publications, site, speaking, toolbox } from "@/content";
+import { contactLinks, education, projects, publications, site, speaking, toolbox } from "@/content";
 
 /** Words wrapped in masks so headings can rise into place. */
 function Split({ children }: { children: string }) {
@@ -63,40 +63,51 @@ export default function Home() {
         <section id="hello" data-label="Hello" className="section hero" data-station>
           <div className="hero__inner" data-exit>
             <p className="eyebrow hero__in" style={{ "--d": "0.1s" } as React.CSSProperties}>
-              <span className="eyebrow__n">01</span>
-              {site.title} · {site.location}
+              {site.name} <span aria-hidden="true">·</span> {site.location}
             </p>
             <h1 className="hero__title">
-              <span className="w">
-                <span style={{ "--d": "0.2s" } as React.CSSProperties}>Hi,</span>
-              </span>{" "}
-              <span className="w">
-                <span style={{ "--d": "0.28s" } as React.CSSProperties}>I&rsquo;m</span>
-              </span>{" "}
-              <span className="w hero__name">
-                <span style={{ "--d": "0.36s" } as React.CSSProperties}>
-                  <em>{site.firstName}</em>
+              {site.headline[0].split(" ").map((w, i) => (
+                <span key={i}>
+                  <span className="w">
+                    <span style={{ "--d": `${0.2 + i * 0.05}s` } as React.CSSProperties}>{w}</span>
+                  </span>{" "}
                 </span>
-                <svg className="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-                  <path pathLength={1} d="M4 14 C 40 4, 70 22, 110 12 S 180 4, 220 13 S 280 18, 296 8" />
-                </svg>
-              </span>
+              ))}
+              {site.headline[1].split(" ").map((w, i, all) => (
+                <span key={`e${i}`}>
+                  <span className="w">
+                    <span style={{ "--d": `${0.5 + i * 0.05}s` } as React.CSSProperties}>
+                      <em>{w}</em>
+                    </span>
+                  </span>
+                  {i < all.length - 1 ? " " : null}
+                </span>
+              ))}
             </h1>
-            <p className="lede hero__in" style={{ "--d": "0.6s" } as React.CSSProperties}>
+            <p className="lede hero__in" style={{ "--d": "0.7s" } as React.CSSProperties}>
               {site.intro}
             </p>
-            <div className="hero__cta hero__in" style={{ "--d": "0.75s" } as React.CSSProperties}>
+            <div className="hero__cta hero__in" style={{ "--d": "0.85s" } as React.CSSProperties}>
               <a className="btn btn--primary" href="#projects">
-                Follow the path
+                See selected work
               </a>
-              <a className="btn" href="#contact">
-                Say hello
-              </a>
+              {site.links.email ? (
+                <a className="btn" href={`mailto:${site.links.email}`}>
+                  Email me
+                </a>
+              ) : (
+                <a className="btn" href="#contact">
+                  Get in touch
+                </a>
+              )}
             </div>
-            <ul className="hero__facts hero__in" style={{ "--d": "0.95s" } as React.CSSProperties}>
-              <li>Bayut &amp; dubizzle</li>
-              <li>First Class Honours, Heriot-Watt</li>
-              <li>Published at AAAI &amp; PRICAI</li>
+            <ul className="proof hero__in" style={{ "--d": "1s" } as React.CSSProperties}>
+              {site.proof.map((p) => (
+                <li key={p.k}>
+                  <strong>{p.k}</strong>
+                  <span>{p.v}</span>
+                </li>
+              ))}
             </ul>
           </div>
           <a className="scroll-cue hero__in" href="#projects" style={{ "--d": "1.2s" } as React.CSSProperties}>
@@ -332,20 +343,15 @@ export default function Home() {
               </span>
             </h2>
             <ul className="links" data-stagger>
-              <li>
-                <a href={site.links.linkedin}>
-                  <span className="links__k">LinkedIn</span>
-                  <span className="links__v">Connect with me</span>
-                  <Arrow />
-                </a>
-              </li>
-              <li>
-                <a href={site.links.github}>
-                  <span className="links__k">GitHub</span>
-                  <span className="links__v">See the code</span>
-                  <Arrow />
-                </a>
-              </li>
+              {contactLinks.map((l) => (
+                <li key={l.k}>
+                  <a href={l.href}>
+                    <span className="links__k">{l.k}</span>
+                    <span className="links__v">{l.v}</span>
+                    <Arrow />
+                  </a>
+                </li>
+              ))}
             </ul>
             <p className="colophon">
               © {new Date().getFullYear()} {site.name}. Drawn in pencil, by day and by night.

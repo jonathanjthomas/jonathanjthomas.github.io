@@ -516,43 +516,10 @@ main {
    01 Hello
    ════════════════════════════════════════════════════════════════════════ */
 .hero__title {
-  font-size: clamp(3.4rem, 1.6rem + 8.2vw, 9rem);
-  line-height: 0.95;
-  margin-bottom: 2.4rem;
+  font-size: clamp(2.5rem, 1.3rem + 3.3vw, 4.6rem);
+  line-height: 1.04;
+  margin-bottom: 2rem;
 }
-.hero__name {
-  position: relative;
-  overflow: visible;
-}
-.hero__name > span {
-  overflow: hidden;
-  padding: 0.08em 0.06em 0.16em;
-  margin: -0.08em -0.06em -0.16em;
-}
-.scribble {
-  position: absolute;
-  left: -2%;
-  bottom: -0.02em;
-  width: 104%;
-  height: 0.22em;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 0.9s 1s var(--ease) forwards;
-  overflow: visible;
-}
-.scribble path {
-  vector-effect: non-scaling-stroke;
-}
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 /* the hero animates with CSS alone so it's moving before any JS arrives */
 .hero__title .w > span {
   animation: rise 1.5s var(--d, 0s) cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -1518,38 +1485,34 @@ main {
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Hello — centred inside the halo
+   Hello — text on the left, the halo drawing itself on the right
    ════════════════════════════════════════════════════════════════════════ */
-.hero {
-  justify-content: center;
-  text-align: center;
-}
 .hero__inner {
-  width: min(100%, 44rem);
-  display: grid;
-  justify-items: center;
+  width: min(100%, 42rem, 50vw);
 }
 .hero .lede {
-  max-width: 33rem;
+  max-width: 34rem;
 }
-.hero__cta {
-  justify-content: center;
-}
-.hero__facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 1.6rem;
-  margin-top: 2.6rem;
-  font-family: var(--font-label);
-  font-size: 1.25rem;
+/* tier 3: the proof row is written, not boxed */
+.proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
   color: var(--ink-2);
 }
-.hero__facts li + li::before {
-  content: "\2726";
-  margin-right: 1.6rem;
-  font-size: 0.7em;
-  color: var(--accent);
+.proof strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 520;
+  line-height: 1.2;
+  color: var(--ink);
 }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -1806,12 +1769,12 @@ main {
     align-items: flex-end;
     padding-top: 46svh;
   }
-  .hero__facts li + li::before {
-    display: none;
+  .hero__inner {
+    width: 100%;
   }
-  .hero__facts {
-    flex-direction: column;
-    gap: 0.1rem;
+  .proof {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
   }
   .kit {
     grid-template-columns: 1fr;
