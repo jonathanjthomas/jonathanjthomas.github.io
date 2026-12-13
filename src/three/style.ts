@@ -1,8 +1,9 @@
 /**
- * The sketch look. Every object in the scene is drawn with these materials.
+ * The engraved look. Every object in the scene is drawn with these materials:
+ * flat washes, fine hatching in the shadows, and steady ink contours.
  *
- *   light — ink on sepia paper: flat washes, pencil hatching in the SHADOWS
- *   dark  — chalk on navy paper: the same drawing, but because the "ink" is
+ *   light — ink on warm-white paper: hatching in the SHADOWS
+ *   dark  — pale ink on navy paper: the same drawing, but because the "ink" is
  *           now lighter than the paper, hatching goes in the LIGHTS instead
  *
  * See docs/DESIGN_SYSTEM.md §5 for the reasoning behind every number here.
@@ -80,7 +81,7 @@ void main(){
   float h2 = abs(fract((fc.x - fc.y - wob) / 6.5) - 0.5) * 2.0;
   float strokes = max(smoothstep(0.62, 0.86, h1) * tone1, smoothstep(0.62, 0.86, h2) * tone2);
   vec3 col = uColor * (1.0 + mix(-0.07, 0.1, uMode) * tone1); // a faint wash under the strokes
-  col = mix(col, uInk, strokes * mix(0.62, 0.5, uMode) * uHatch);
+  col = mix(col, uInk, strokes * mix(0.5, 0.42, uMode) * uHatch);
   gl_FragColor = vec4(col, uOpacity);
   #include <colorspace_fragment>
 }`;
@@ -130,7 +131,7 @@ void main(){
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vec3 n = normalize(normalMatrix * normal);
   // line weight breathes along the contour and re-draws itself each step
-  float wob = 1.0 + 0.3 * sin(dot(position, vec3(5.1, 4.3, 3.7)) + uStep * 2.1);
+  float wob = 1.0 + 0.12 * sin(dot(position, vec3(5.1, 4.3, 3.7)) + uStep * 2.1);
   // grow with distance so the contour keeps a similar weight on screen
   mv.xyz += n * uWidth * wob * (0.55 + 0.06 * -mv.z);
   gl_Position = projectionMatrix * mv;
@@ -205,7 +206,7 @@ export function lineMat(o: LineOpts = {}) {
       uOpacity: { value: o.opacity ?? 1 },
       uStep: G.uStep,
       uSeed: { value: o.seed ?? 0 },
-      uAmp: { value: o.amp ?? 0.015 },
+      uAmp: { value: o.amp ?? 0.006 },
     },
     transparent: (o.opacity ?? 1) < 1,
     depthWrite: (o.opacity ?? 1) >= 1,
