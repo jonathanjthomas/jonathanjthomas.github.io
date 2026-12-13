@@ -344,26 +344,24 @@ main {
    Chrome — theme toggle & top bar
    ════════════════════════════════════════════════════════════════════════ */
 .theme-toggle {
-  position: fixed;
-  top: 1rem;
-  right: clamp(0.9rem, 2.5vw, 1.8rem);
-  z-index: 50;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
   display: grid;
   place-items: center;
+  flex: none;
   cursor: pointer;
+  color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: var(--radius-soft);
-  background: var(--bg);
-  transition: transform 0.3s var(--ease), border-color 0.3s;
+  background: transparent;
+  transition: border-color 0.3s;
 }
 .theme-toggle:hover {
   border-color: var(--ink);
 }
 .theme-toggle svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -398,113 +396,154 @@ main {
   }
 }
 
-.topnav {
+/* The running head: a slim sheet at the top, like a journal's header line.
+   It slides away while reading down and returns on the way up. */
+.runhead {
   position: fixed;
-  inset: 0 0 auto 0;
+  top: 0.85rem;
+  left: 50%;
   z-index: 45;
-  min-height: 5rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-soft);
+  box-shadow: 0 1px 0 var(--rule);
+  transition: transform 0.6s var(--ease), opacity 0.4s var(--ease);
+}
+.runhead.is-hidden {
+  transform: translate(-50%, calc(-100% - 1.2rem));
+  opacity: 0;
+}
+.runhead__bar {
   display: flex;
   align-items: center;
-  gap: 2rem;
-  padding: 0 calc(clamp(0.9rem, 2.5vw, 1.8rem) + 4.2rem) 0 var(--gutter);
-  border-bottom: 1px solid transparent;
-  transition: background 0.5s var(--ease), border-color 0.5s var(--ease);
+  gap: 1.1rem;
+  min-height: 3.25rem;
+  padding: 0 0.45rem 0 1.25rem;
 }
-.topnav.is-scrolled,
-.topnav.is-open {
-  background: var(--bg);
-  border-bottom-color: var(--line-soft);
-}
-.topnav__name {
+.runhead__name {
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.08rem;
   font-weight: 520;
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.topnav__links {
-  margin-left: auto;
-}
-.topnav__links ol {
-  display: flex;
-  gap: clamp(1.1rem, 2.4vw, 2.2rem);
-}
-.topnav__links a {
-  position: relative;
-  display: inline-block;
-  padding: 0.6rem 0;
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--ink-2);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-.topnav__links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.25rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.6s var(--ease);
-}
-.topnav__links a:hover,
-.topnav__links a.is-active {
-  color: var(--ink);
-}
-.topnav__links a.is-active::after {
-  transform: scaleX(1);
-}
-.topnav__menu {
+.runhead__short {
   display: none;
-  margin-left: auto;
-  min-height: 2.75rem;
-  padding: 0 1rem;
+}
+.runhead__rule {
+  width: 1px;
+  height: 1.3rem;
+  background: var(--rule);
+}
+.runhead__here {
+  font-size: 0.76rem;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  min-width: 9.5rem;
+}
+.runhead__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--rule);
   border-radius: var(--radius-soft);
+  transition: border-color 0.3s;
 }
-@media (max-width: 720px) {
-  .topnav {
-    flex-wrap: wrap;
-    gap: 0 1rem;
+.runhead__btn:hover,
+.runhead.is-open .runhead__btn {
+  border-color: var(--ink);
+}
+.runhead__btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.runhead__contents {
+  padding: 0.3rem 1.25rem 1rem;
+  border-top: 3px double var(--rule);
+}
+.runhead__contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: color 0.3s;
+}
+.runhead__contents li:last-child a {
+  border-bottom: 0;
+}
+.runhead__contents a:hover,
+.runhead__contents a.is-active {
+  color: var(--ink);
+}
+.runhead__contents a.is-active {
+  color: var(--accent);
+}
+.runhead__leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--ink-3);
+  transform: translateY(-0.3em);
+}
+.runhead__num {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+@media (max-width: 600px) {
+  .runhead {
+    width: calc(100vw - 1.5rem);
   }
-  .topnav {
-    padding-right: calc(clamp(0.9rem, 2.5vw, 1.8rem) + 3.7rem);
+  .runhead__bar {
+    gap: 0.5rem;
+    padding-left: 0.9rem;
   }
-  .topnav__name {
-    min-height: 5rem;
-    display: flex;
-    align-items: center;
-    font-size: 1rem;
-  }
-  .topnav__menu {
-    display: block;
-    padding: 0 0.85rem;
-  }
-  .topnav__links {
+  .runhead__full {
     display: none;
-    flex-basis: 100%;
-    padding-bottom: 1rem;
   }
-  .topnav.is-open .topnav__links {
-    display: block;
+  .runhead__short {
+    display: inline;
   }
-  .topnav__links ol {
-    flex-direction: column;
-    gap: 0;
+  .runhead__btn {
+    padding: 0 0.7rem;
   }
-  .topnav__links a {
-    display: block;
-    padding: 0.7rem 0;
-    font-size: 1.1rem;
+  .runhead__rule,
+  .runhead__here {
+    display: none;
+  }
+  .runhead__btn {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runhead {
+    transition: none;
   }
 }
 

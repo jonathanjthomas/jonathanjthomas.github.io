@@ -2,7 +2,6 @@ import Motion from "@/components/Motion";
 import Pathway from "@/components/Pathway";
 import TopNav from "@/components/TopNav";
 import Stage from "@/components/Stage";
-import ThemeToggle from "@/components/ThemeToggle";
 import ProjectsHud from "@/components/ProjectsHud";
 import { contactLinks, education, projects, publications, site, speaking, toolbox, type Project } from "@/content";
 
@@ -81,7 +80,6 @@ export default function Home() {
       </div>
       <Motion />
       <TopNav />
-      <ThemeToggle />
 
       <main>
         {/* ── hello ────────────────────────────────────────────────── */}
