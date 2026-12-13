@@ -45,15 +45,14 @@ export const contactLinks = [
 export const sections = [
   { id: "hello", label: "Hello" },
   { id: "work", label: "Work" },
-  { id: "projects", label: "Universe" },
   { id: "experience", label: "Experience" },
   { id: "research", label: "Research" },
   { id: "toolbox", label: "Toolbox" },
   { id: "contact", label: "Contact" },
 ] as const;
 
-/** Chapters listed in the top bar. The projects universe is part of Work, so it isn't listed. */
-export const navHidden: readonly string[] = ["hello", "projects"];
+/** Sections left out of the chapter list. */
+export const navHidden: readonly string[] = ["hello"];
 
 export type Role = {
   id: string;

@@ -2,7 +2,6 @@ import Motion from "@/components/Motion";
 import Pathway from "@/components/Pathway";
 import TopNav from "@/components/TopNav";
 import Stage from "@/components/Stage";
-import ProjectsHud from "@/components/ProjectsHud";
 import { contactLinks, education, projects, publications, site, speaking, toolbox, type Project } from "@/content";
 
 /** Words wrapped in masks so headings can rise into place. */
@@ -157,13 +156,6 @@ export default function Home() {
                   <Split>and what they did.</Split>
                 </h2>
               </div>
-              <a className="btn" href="#projects">
-                Explore them as a universe
-                <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4" />
-                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-20 12 12)" />
-                </svg>
-              </a>
             </header>
             <div data-reveal>
               {projects
@@ -195,57 +187,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── projects ────────────────────────────────────────────────── */}
-        <section
-          id="projects" data-label="Universe"
-          className="section projects"
-          data-station
-          data-focus="-1"
-          style={{ "--stops": projects.length } as React.CSSProperties}
-        >
-          <div className="projects__sticky">
-            <div className="projects__intro">
-              <Eyebrow>The same projects, as worlds</Eyebrow>
-              <h2 className="title" data-split>
-                <Split>A small universe of things I&rsquo;ve</Split>
-                <span className="w">
-                  <span>
-                    <em>built.</em>
-                  </span>
-                </span>
-              </h2>
-              <p className="lede" data-reveal>
-                Scroll to fly from world to world, or use the controls below to step, see them all at once, or skip
-                ahead to Experience.
-              </p>
-            </div>
-            <div className="projects__all">
-              <p className="eyebrow">
-                <span className="eyebrow__n">{String(projects.length).padStart(2, "0")}</span>
-                projects, one map
-              </p>
-              <h2 className="title">
-                The whole <em>picture.</em>
-              </h2>
-              <p className="lede">Pick any world to fly back to it.</p>
-            </div>
-            <ProjectsHud count={projects.length} />
-          </div>
-          {/* shown instead of the 3D journey when WebGL isn't available */}
-          <ul className="projects__list">
-            {projects.map((p) => (
-              <li key={p.name} className="card">
-                <h3>{p.name}</h3>
-                <p>{p.description}</p>
-                <a href={p.github}>GitHub</a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         {/* ── experience ───────────────────────────────────────────────── */}
         <section id="experience" data-label="Experience" className="section" data-station>
-          <div className="col col--left" data-exit>
+          <div className="sheet sheet--cv" data-exit>
             <Eyebrow n="03">Experience</Eyebrow>
             <h2 className="title" data-split>
               <Split>I&rsquo;m an ML Engineer at</Split>
@@ -266,6 +210,7 @@ export default function Home() {
             <p className="lede" data-reveal>
               Here&rsquo;s the path that got me here. Open a stop to read the story and see the skills that came with it.
             </p>
+            <div className="cv">
             <Pathway />
             <div className="edu">
               <p className="edu__label" data-reveal>
@@ -289,6 +234,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+            </div>
             </div>
           </div>
         </section>
@@ -374,7 +320,7 @@ export default function Home() {
 
         {/* ── toolbox ──────────────────────────────────────────────────── */}
         <section id="toolbox" data-label="Toolbox" className="section" data-station>
-          <div className="col col--left col--wide" data-exit>
+          <div className="sheet" data-exit>
             <Eyebrow n="05">Toolbox</Eyebrow>
             <h2 className="title" data-split>
               <Split>The tools I</Split>
@@ -409,7 +355,7 @@ export default function Home() {
 
         {/* ── contact ──────────────────────────────────────────────────── */}
         <footer id="contact" data-label="Contact" className="section contact" data-station>
-          <div className="col col--left">
+          <div className="sheet sheet--contact">
             <Eyebrow n="06">Contact</Eyebrow>
             <h2 className="title title--xl" data-split>
               <Split>Let&rsquo;s build something</Split>
@@ -431,41 +377,13 @@ export default function Home() {
               ))}
             </ul>
             <p className="colophon">
-              © {new Date().getFullYear()} {site.name}. Drawn in pencil, by day and by night.
+              © {new Date().getFullYear()} {site.name}. Set in Fraunces and Instrument Sans.
               <a href="#hello">Back to the top ↑</a>
             </p>
           </div>
         </footer>
       </main>
 
-      {/* project cards, pinned to their planets by the Stage loop */}
-      <div className="project-layer">
-        {projects.map((p, i) => (
-          <article key={p.name} className="pnode" data-project tabIndex={0}>
-            <span className="pnode__ring" aria-hidden="true" />
-            <div className="pnode__card">
-              <p className="pnode__n">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="pnode__name">{p.name}</h3>
-              <p className="pnode__tag">{p.tagline}</p>
-              <div className="pnode__more">
-                <div>
-                  <p>{p.description}</p>
-                  <ul className="chips">
-                    {p.tags.map((t) => (
-                      <li key={t} className="chip">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  <a className="btn btn--primary btn--sm" href={p.github}>
-                    View on GitHub <Arrow />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
     </>
   );
 }
