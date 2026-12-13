@@ -124,7 +124,6 @@ strokes show on them. Reuse these six — a seventh colour needs a good reason.
 | --- | --- | --- |
 | `--font-display` | Fraunces (variable, `SOFT` + `opsz`) | h1–h3, big numerals. Weight ≈ 480–540, `letter-spacing: -0.025em`, `line-height` ≈ 1.0–1.2. |
 | `--font-body` | Instrument Sans | Paragraphs, buttons. |
-| `--font-paper` | Newsreader | Publications section only (academic voice). |
 | `--font-label` | Caveat | Eyebrows, dates, captions, small annotations. Colour `--accent`. Size ≈ 1.15–1.5rem because Caveat runs small. |
 
 Emphasis inside a heading is `<em>`: italic, `--accent`. One per heading.
@@ -139,7 +138,7 @@ Nothing is a perfect rectangle.
 - Shadows are **hard and offset**, never blurred: `box-shadow: 4px 5px 0 var(--ink)`.
   Hover lifts (`translate(-2px,-3px)`) and lengthens the shadow; active presses
   into it.
-- Siblings get a degree of rotation each way (`rotate: -0.6deg` / `0.5deg`).
+- Tilt is reserved for tier 1 (§4.6). Repeated siblings stay level.
 - `filter: url(#sketch)` (an SVG turbulence filter defined at the top of
   `page.tsx`) makes a straight CSS border wobble. Apply it to a pseudo-element
   that holds *only* the border and background — never to text.
@@ -171,6 +170,20 @@ The page was once described as "too cluttered". Keep it airy.
 - Body `line-height: 1.7`; paragraphs no wider than ~32rem.
 - A section shows **one idea**. If a section needs more than one heading, one
   paragraph and one component group, split it.
+
+### 4.6 Three levels of "drawn"
+
+When everything is sketched, nothing stands out. Every DOM element picks one
+tier, and **a section uses tier 1 at most once** (the 3D set piece does the rest).
+
+| Tier | Look | Use it for | How |
+| --- | --- | --- | --- |
+| 1 · Sketched | Wobbly 2px ink border, hatched or hard offset shadow, optional tilt | The one thing to look at: the primary button, the current role, a featured project | `.card`, `.btn--primary` |
+| 2 · Outlined | Thin `--line-soft` wobble, `--radius-soft` corners, no shadow, no tilt | Repeated items: past roles, tool groups, secondary buttons | `.card.card--quiet`, `.btn` |
+| 3 · Written | Plain type on paper, dashed rules or `·` separators | Skills, tags, facts, dates | `.chips` (renders as a `·`-separated line) |
+
+Secondary text is `--ink-2` (84% ink) and body text is at least 17px, so
+nothing important reads as faint.
 
 ---
 
@@ -552,9 +565,9 @@ All in `app/globals.css`. Compose these before inventing new ones.
 | `.eyebrow` (+ `.eyebrow__n`) | Numbered handwritten label above a heading | Use the `<Eyebrow n="03">` helper. |
 | `.title`, `.title--xl` | Section heading | One `<em>` for the accent word(s). |
 | `.lede` | Intro paragraph | |
-| `.card` | Paper panel with wobbly border + hatched shadow | Background and border are on `::before` (filtered), hatching on `::after`. Content sits above. |
-| `.btn`, `.btn--primary`, `.btn--sm` | Button / link button | Hard shadow; lifts on hover, presses on active. |
-| `.chips` > `.chip` | Tag list | Alternating tilt and tint are automatic. |
+| `.card` | Tier 1 paper panel with wobbly border + hatched shadow | Background and border are on `::before` (filtered), hatching on `::after`. Content sits above. Add `.card--quiet` for tier 2. |
+| `.btn`, `.btn--primary`, `.btn--sm` | Button / link button | `.btn` is tier 2 (outline). `.btn--primary` is tier 1: ink fill, red hard shadow, lifts on hover, presses on active. One per section. |
+| `.chips` > `.chip` | Tag list | Tier 3: a plain `·`-separated line of words. |
 | `.arrow` | ↗ icon for outbound links | `<Arrow />` helper. |
 | `.now` | Sticky note with a pin | For a short, dated list. |
 | `.facts` | Two-column definition list | Label in handwriting, value bold. |
