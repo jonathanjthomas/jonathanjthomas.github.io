@@ -16,9 +16,9 @@
   --rule: #cfc7b6;
   /* the frontispiece portrait */
   --pt-line: #1b2238;
-  --pt-skin: #ecd3b9;
-  --pt-shade: #b98d6c;
-  --pt-hair: #1f2233;
+  --pt-skin: #dfb593;
+  --pt-shade: #7a4b31;
+  --pt-hair: #23273a;
   --pt-shirt: #2c3b63;
   --pt-shirt-line: #1b2238;
   /* oxblood, ink blue */
@@ -59,8 +59,8 @@
   --ink-3: rgba(236, 230, 216, 0.66);
   --rule: #3a4258;
   --pt-line: #ece6d8;
-  --pt-skin: #8a6a55;
-  --pt-shade: #3b2a22;
+  --pt-skin: #8a6550;
+  --pt-shade: #24170f;
   --pt-hair: #0b0e18;
   --pt-shirt: #24345c;
   --pt-shirt-line: #ece6d8;
@@ -1667,86 +1667,109 @@ main {
   color: var(--ink);
   margin-right: 0.3rem;
 }
-/* line and wash */
-.pt-ink,
+/* line and wash: an engraving, so the weight is in the line and the hatching */
+.pt-line,
+.pt-shirtline,
 .pt-frame,
-.pt-hairline,
-.pt-brow,
 .pt-strand,
 .pt-lanyard,
-.pt-glint {
+.pt-glint,
+.pt-ring {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.pt-ink {
+.pt-line {
   stroke: var(--pt-line);
+  stroke-width: 1.9;
+}
+.pt-contour {
   stroke-width: 2.4;
 }
+.pt-lid {
+  stroke-width: 2.6;
+}
 .pt-thin {
-  stroke-width: 1.4;
+  stroke-width: 1.3;
+}
+.pt-hair-fine {
+  stroke-width: 0.9;
 }
 .pt-faint {
-  opacity: 0.45;
+  opacity: 0.5;
 }
 .pt-skin {
   fill: var(--pt-skin);
 }
-.pt-blush {
-  fill: var(--accent);
-  fill-opacity: 0.1;
-}
 .pt-hair {
   fill: var(--pt-hair);
 }
-.pt-hairline {
-  stroke: var(--pt-line);
-  stroke-width: 2.4;
-}
 .pt-strand {
   stroke: var(--paper);
-  stroke-width: 1.3;
-  opacity: 0.35;
+  stroke-width: 1.1;
+  opacity: 0.42;
+}
+.pt-strand--soft {
+  opacity: 0.22;
 }
 .pt-brow {
-  stroke: var(--pt-hair);
-  stroke-width: 5.5;
+  fill: var(--pt-hair);
 }
 .pt-iris {
   fill: var(--pt-line);
 }
+.pt-catch {
+  fill: var(--paper-hi);
+}
 .pt-shirt {
   fill: var(--pt-shirt);
 }
-.pt-collar {
-  fill: var(--pt-shirt);
-}
-.pt-shirt ~ .pt-ink,
-.pt-collar + .pt-ink {
+.pt-shirtline {
   stroke: var(--pt-shirt-line);
+  stroke-width: 1.9;
+}
+.pt-shirtline.pt-thin {
+  stroke-width: 1.1;
+  opacity: 0.5;
 }
 .pt-button {
   fill: var(--paper);
-  opacity: 0.7;
+  fill-opacity: 0.6;
 }
 .pt-lanyard {
   stroke: var(--accent);
-  stroke-width: 4;
+  stroke-width: 3.6;
 }
-.pt-hatchline {
+.pt-groundline {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.pt-ring {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.pt-shadeline {
   stroke: var(--pt-shade);
-  stroke-width: 1.1;
+  stroke-width: 0.9;
+  stroke-opacity: 0.75;
 }
-.pt-hatchfill {
-  fill-opacity: 0.55;
+.pt-clothline {
+  stroke: var(--pt-shirt-line);
+  stroke-width: 0.8;
+  stroke-opacity: 0.35;
 }
 .pt-lens {
   fill: var(--paper-hi);
-  opacity: 0.18;
+  fill-opacity: 0.16;
 }
 .pt-frame {
   stroke: var(--pt-line);
-  stroke-width: 2.6;
+  stroke-width: 1.8;
+  stroke-opacity: 0.8;
+}
+.pt-frame--top {
+  stroke-width: 3.2;
+  stroke-opacity: 0.9;
 }
 .pt-glint {
   stroke: var(--paper-hi);
@@ -1755,17 +1778,6 @@ main {
 }
 .pt-teeth {
   fill: var(--paper-hi);
-}
-.pt-node {
-  fill: var(--paper);
-  stroke: var(--pt-line);
-  stroke-width: 1.6;
-}
-.pt-node--claim {
-  fill: var(--accent);
-}
-.pt-notes .pt-ink {
-  opacity: 0.55;
 }
 .pt-mouth--smile {
   opacity: 0;
@@ -1811,7 +1823,7 @@ main {
   animation: pt-breathe 6s ease-in-out 3s infinite;
 }
 .pt-head {
-  transform-origin: 200px 318px;
+  transform-origin: 200px 319px;
   animation: pt-tilt 11s ease-in-out 3s infinite;
 }
 @keyframes pt-breathe {
@@ -1834,7 +1846,7 @@ main {
 
 /* frame 3: a blink, a glance toward the text, a glint on the glasses */
 .pt-eyes {
-  transform-origin: 200px 231px;
+  transform-origin: 200px 229px;
   animation: pt-blink 5.2s ease-in-out 3.4s infinite;
 }
 .pt-irises {
