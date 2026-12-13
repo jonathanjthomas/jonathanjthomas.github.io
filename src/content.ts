@@ -22,35 +22,12 @@ export const site = {
 /** Page order. Each id is a <section id> and a camera station in src/three/engine.ts. */
 export const sections = [
   { id: "hello", label: "Hello" },
-  { id: "about", label: "About" },
+  { id: "projects", label: "Work" },
   { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
+  { id: "research", label: "Research" },
   { id: "toolbox", label: "Toolbox" },
-  { id: "publications", label: "Publications" },
-  { id: "projects", label: "Projects" },
-  { id: "speaking", label: "Speaking" },
   { id: "contact", label: "Contact" },
 ] as const;
-
-export const about = {
-  paragraphs: [
-    "I’m a Graduate Machine Learning Engineer at Bayut & dubizzle, where I build and deploy AI-driven products for real estate and classifieds. Using AI to build real-world systems that help people at scale is what drew me into this field.",
-    "Before that I graduated with First Class Honours in Computer Science (Artificial Intelligence) from Heriot-Watt University, published research on knowledge-graph retrieval for fact-checking, and led AI & ML for the Google Developer Group on campus. I enjoy speaking and writing about what I learn.",
-  ],
-  facts: [
-    { k: "Based in", v: "Dubai, UAE" },
-    { k: "Working on", v: "AI products for property & classifieds" },
-    { k: "Research", v: "KG-RAG, claim verification, LLMs" },
-    { k: "Degree", v: "BSc (Hons) CS (AI), First Class" },
-  ],
-  /** PLACEHOLDER — what you are doing this season. Keep it short and current. */
-  now: [
-    { k: "Building", v: "AI products at Bayut & dubizzle" },
-    { k: "Exploring", v: "Graph-based retrieval and agentic systems" },
-    { k: "Sharing", v: "Early-career lessons with students" },
-  ],
-  nowUpdated: "November 2026",
-};
 
 export type Role = {
   id: string;

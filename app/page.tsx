@@ -1,10 +1,10 @@
 import Motion from "@/components/Motion";
 import Pathway from "@/components/Pathway";
-import SideNav from "@/components/SideNav";
+import TopNav from "@/components/TopNav";
 import Stage from "@/components/Stage";
 import ThemeToggle from "@/components/ThemeToggle";
 import ProjectsHud from "@/components/ProjectsHud";
-import { about, education, projects, publications, site, speaking, toolbox } from "@/content";
+import { education, projects, publications, site, speaking, toolbox } from "@/content";
 
 /** Words wrapped in masks so headings can rise into place. */
 function Split({ children }: { children: string }) {
@@ -55,7 +55,7 @@ export default function Home() {
         </p>
       </div>
       <Motion />
-      <SideNav />
+      <TopNav />
       <ThemeToggle />
 
       <main>
@@ -86,7 +86,7 @@ export default function Home() {
               {site.intro}
             </p>
             <div className="hero__cta hero__in" style={{ "--d": "0.75s" } as React.CSSProperties}>
-              <a className="btn btn--primary" href="#about">
+              <a className="btn btn--primary" href="#projects">
                 Follow the path
               </a>
               <a className="btn" href="#contact">
@@ -99,7 +99,7 @@ export default function Home() {
               <li>Published at AAAI &amp; PRICAI</li>
             </ul>
           </div>
-          <a className="scroll-cue hero__in" href="#about" style={{ "--d": "1.2s" } as React.CSSProperties}>
+          <a className="scroll-cue hero__in" href="#projects" style={{ "--d": "1.2s" } as React.CSSProperties}>
             <span>scroll</span>
             <svg viewBox="0 0 16 40" aria-hidden="true">
               <path d="M8 2v34M2 30l6 7 6-7" />
@@ -107,47 +107,55 @@ export default function Home() {
           </a>
         </section>
 
-        {/* ── experience ────────────────────────────────────────────────── */}
-        <section id="about" data-label="About" className="section" data-station>
-          <div className="col col--right" data-exit>
-            <Eyebrow n="02">About</Eyebrow>
-            <h2 className="title" data-split>
-              <Split>A bit about</Split>
-              <span className="w">
-                <span>
-                  <em>me.</em>
+        {/* ── projects ────────────────────────────────────────────────── */}
+        <section
+          id="projects" data-label="Work"
+          className="section projects"
+          data-station
+          data-focus="-1"
+          style={{ "--stops": projects.length } as React.CSSProperties}
+        >
+          <div className="projects__sticky">
+            <div className="projects__intro">
+              <Eyebrow n="02">Projects</Eyebrow>
+              <h2 className="title" data-split>
+                <Split>A small universe of things I&rsquo;ve</Split>
+                <span className="w">
+                  <span>
+                    <em>built.</em>
+                  </span>
                 </span>
-              </span>
-            </h2>
-            <div className="prose" data-stagger>
-              {about.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <dl className="facts" data-stagger>
-              {about.facts.map((f) => (
-                <div key={f.k}>
-                  <dt>{f.k}</dt>
-                  <dd>{f.v}</dd>
-                </div>
-              ))}
-            </dl>
-            <aside className="now" data-reveal>
-              <span className="now__pin" aria-hidden="true" />
-              <p className="now__title">
-                Now <span>updated {about.nowUpdated}</span>
+              </h2>
+              <p className="lede" data-reveal>
+                Scroll to travel from world to world, or use the controls below to step, see them all at once, or skip
+                ahead.
               </p>
-              <ul>
-                {about.now.map((n) => (
-                  <li key={n.k}>
-                    <b>{n.k}</b> {n.v}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            </div>
+            <div className="projects__all">
+              <p className="eyebrow">
+                <span className="eyebrow__n">{String(projects.length).padStart(2, "0")}</span>
+                projects, one map
+              </p>
+              <h2 className="title">
+                The whole <em>picture.</em>
+              </h2>
+              <p className="lede">Pick any world to fly back to it.</p>
+            </div>
+            <ProjectsHud count={projects.length} />
           </div>
+          {/* shown instead of the 3D journey when WebGL isn't available */}
+          <ul className="projects__list">
+            {projects.map((p) => (
+              <li key={p.name} className="card">
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <a href={p.github}>GitHub</a>
+              </li>
+            ))}
+          </ul>
         </section>
 
+        {/* ── experience ───────────────────────────────────────────────── */}
         <section id="experience" data-label="Experience" className="section" data-station>
           <div className="col col--left" data-exit>
             <Eyebrow n="03">Experience</Eyebrow>
@@ -171,107 +179,47 @@ export default function Home() {
               Here&rsquo;s the path that got me here. Open a stop to read the story and see the skills that came with it.
             </p>
             <Pathway />
-          </div>
-        </section>
-
-        {/* ── education ────────────────────────────────────────────────── */}
-        <section id="education" data-label="Education" className="section" data-station>
-          <div className="col col--right" data-exit>
-            <Eyebrow n="04">Education</Eyebrow>
-            <h2 className="title" data-split>
-              <Split>Graduated from</Split>
-              <span className="w">
-                <span>
-                  <em>Heriot-Watt</em>
-                </span>
-              </span>{" "}
-              <span className="w">
-                <span>
-                  <em>University.</em>
-                </span>
-              </span>
-            </h2>
-            <div className="degree card" data-reveal>
-              <p className="degree__name">{education.degree}</p>
-              <p className="degree__spec">({education.specialism})</p>
-              <p className="degree__meta">
-                {education.campus} <span aria-hidden="true">·</span> {education.period}
+            <div className="edu">
+              <p className="edu__label" data-reveal>
+                Education
               </p>
-              <p className="degree__blurb">{education.blurb}</p>
+              <div className="degree card card--quiet" data-reveal>
+                <p className="degree__name">{education.degree}</p>
+                <p className="degree__spec">({education.specialism})</p>
+                <p className="degree__meta">
+                  {education.university}, {education.campus} <span aria-hidden="true">·</span> {education.period}
+                </p>
+                <p className="degree__blurb">{education.blurb}</p>
+              </div>
+              <ul className="honours" data-stagger>
+                {education.achievements.map((a, i) => (
+                  <li key={i}>
+                    <p className="honours__title">
+                      <strong>{a.title}</strong> <span>{a.meta}</span>
+                    </p>
+                    <p className="honours__desc">{a.description}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="awards__label" data-reveal>
-              Achievements <span>— hover one to read more</span>
-            </p>
-            <ul className="awards" data-stagger>
-              {education.achievements.map((a, i) => (
-                <li key={i} className="award" tabIndex={0} aria-describedby={`award-${i}`}>
-                  <svg className="award__icon" viewBox="0 0 40 52" aria-hidden="true">
-                    <path d="M12 30 6 50l14-7 14 7-6-20" />
-                    <circle cx="20" cy="18" r="15" />
-                    <path d="m20 9 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8Z" />
-                  </svg>
-                  <span className="award__text">
-                    <strong>{a.title}</strong>
-                    <span>{a.meta}</span>
-                  </span>
-                  <span className="award__tip" role="tooltip" id={`award-${i}`}>
-                    {a.description}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
-        {/* ── publications ────────────────────────────────────────────────── */}
-        <section id="toolbox" data-label="Toolbox" className="section" data-station>
-          <div className="col col--left col--wide" data-exit>
-            <Eyebrow n="05">Toolbox</Eyebrow>
-            <h2 className="title" data-split>
-              <Split>The tools I</Split>
-              <span className="w">
-                <span>
-                  <em>reach</em>
-                </span>
-              </span>{" "}
-              <span className="w">
-                <span>
-                  <em>for.</em>
-                </span>
-              </span>
-            </h2>
-            <ul className="kit" data-stagger>
-              {toolbox.map((g) => (
-                <li key={g.group} className="kit__group card card--quiet">
-                  <h3>{g.group}</h3>
-                  <p className="kit__note">{g.note}</p>
-                  <ul className="chips">
-                    {g.items.map((t) => (
-                      <li key={t} className="chip">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="publications" data-label="Publications" className="section section--paper" data-station>
+        {/* ── research ─────────────────────────────────────────────────── */}
+        <section id="research" data-label="Research" className="section section--paper" data-station>
           <div className="journal" data-exit>
             <header className="journal__head">
               <p className="journal__running" data-reveal>
-                <span>06 &middot; Vol. I</span>
+                <span>04 &middot; Vol. I</span>
                 <span>The Collected Papers of {site.name}</span>
                 <span>pp. 1–{publications.length}</span>
               </p>
               <h2 className="journal__title" data-split>
-                <Split>Publications</Split>
+                <Split>Research</Split>
               </h2>
               <p className="journal__abstract" data-reveal>
-                <strong>Abstract.</strong> A chronological record of peer-reviewed work, each with a short summary, where and
-                when it appeared, and a persistent identifier.
+                <strong>Abstract.</strong> Peer-reviewed papers on knowledge-graph retrieval for fact-checking, followed by
+                the talks and workshops that grew out of them.
               </p>
             </header>
             <ol className="refs">
@@ -314,89 +262,67 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <div className="journal__talks">
+              <h3 className="journal__sub" data-reveal>
+                Talks &amp; workshops
+              </h3>
+              <ol className="posts" data-stagger>
+                {speaking.map((w) => (
+                  <li key={w.title}>
+                    <a className="post" href={w.href}>
+                      <p className="post__meta">
+                        {w.date} <span aria-hidden="true">&middot;</span> {w.kind}
+                      </p>
+                      <h4 className="post__title">{w.title}</h4>
+                      <p className="post__excerpt">{w.excerpt}</p>
+                      <Arrow />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
-        {/* ── projects ────────────────────────────────────────────────── */}
-        <section
-          id="projects" data-label="Projects"
-          className="section projects"
-          data-station
-          data-focus="-1"
-          style={{ "--stops": projects.length } as React.CSSProperties}
-        >
-          <div className="projects__sticky">
-            <div className="projects__intro">
-              <Eyebrow n="07">Projects</Eyebrow>
-              <h2 className="title" data-split>
-                <Split>A small universe of things I&rsquo;ve</Split>
-                <span className="w">
-                  <span>
-                    <em>built.</em>
-                  </span>
-                </span>
-              </h2>
-              <p className="lede" data-reveal>
-                Scroll to travel from world to world, or use the controls below to step, see them all at once, or skip
-                ahead.
-              </p>
-            </div>
-            <div className="projects__all">
-              <p className="eyebrow">
-                <span className="eyebrow__n">{String(projects.length).padStart(2, "0")}</span>
-                projects, one map
-              </p>
-              <h2 className="title">
-                The whole <em>picture.</em>
-              </h2>
-              <p className="lede">Pick any world to fly back to it.</p>
-            </div>
-            <ProjectsHud count={projects.length} />
-          </div>
-          {/* shown instead of the 3D journey when WebGL isn't available */}
-          <ul className="projects__list">
-            {projects.map((p) => (
-              <li key={p.name} className="card">
-                <h3>{p.name}</h3>
-                <p>{p.description}</p>
-                <a href={p.github}>GitHub</a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ── contact ────────────────────────────────────────────────── */}
-        <section id="speaking" data-label="Speaking" className="section" data-station>
+        {/* ── toolbox ──────────────────────────────────────────────────── */}
+        <section id="toolbox" data-label="Toolbox" className="section" data-station>
           <div className="col col--left col--wide" data-exit>
-            <Eyebrow n="08">Speaking</Eyebrow>
+            <Eyebrow n="05">Toolbox</Eyebrow>
             <h2 className="title" data-split>
-              <Split>Talks, panels and</Split>
+              <Split>The tools I</Split>
               <span className="w">
                 <span>
-                  <em>workshops.</em>
+                  <em>reach</em>
+                </span>
+              </span>{" "}
+              <span className="w">
+                <span>
+                  <em>for.</em>
                 </span>
               </span>
             </h2>
-            <ol className="posts" data-stagger>
-              {speaking.map((w) => (
-                <li key={w.title}>
-                  <a className="post" href={w.href}>
-                    <p className="post__meta">
-                      {w.date} <span aria-hidden="true">&middot;</span> {w.kind}
-                    </p>
-                    <h3 className="post__title">{w.title}</h3>
-                    <p className="post__excerpt">{w.excerpt}</p>
-                    <Arrow />
-                  </a>
+            <ul className="kit" data-stagger>
+              {toolbox.map((g) => (
+                <li key={g.group} className="kit__group card card--quiet">
+                  <h3>{g.group}</h3>
+                  <p className="kit__note">{g.note}</p>
+                  <ul className="chips">
+                    {g.items.map((t) => (
+                      <li key={t} className="chip">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 
+        {/* ── contact ──────────────────────────────────────────────────── */}
         <footer id="contact" data-label="Contact" className="section contact" data-station>
           <div className="col col--left">
-            <Eyebrow n="09">Contact</Eyebrow>
+            <Eyebrow n="06">Contact</Eyebrow>
             <h2 className="title title--xl" data-split>
               <Split>Let&rsquo;s build something</Split>
               <span className="w">
