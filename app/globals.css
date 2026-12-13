@@ -1,56 +1,61 @@
 /* ════════════════════════════════════════════════════════════════════════
-   Tokens — light is a sepia sketchbook, dark is a navy neon night
+   Tokens — the Journal: warm-white sheets on a stone desk, in ink and oxblood
    ════════════════════════════════════════════════════════════════════════ */
 :root {
-  /* paper */
-  --bg: #efe3c8;
-  --surface: #f6ecd6;
-  --paper: #fbf5e6;
-  --paper-2: #f3ead4;
-  --paper-3: #ebe0c6;
-  --paper-hi: #fffdf6;
-  /* ink */
-  --ink: #17264d;
-  --ink-2: rgba(23, 38, 77, 0.84);
-  --ink-3: rgba(23, 38, 77, 0.62);
-  /* red pencil, blue pencil */
-  --accent: #c2552d;
-  --accent-2: #2b6c8f;
-  --on-accent: #fbf3e0;
+  /* the desk, and the sheets laid on it */
+  --bg: #ebe6db;
+  --surface: #fcfaf5;
+  --paper: #fcfaf5;
+  --paper-2: #f3efe6;
+  --paper-3: #ece7dc;
+  --paper-hi: #fffefa;
+  /* ink, and the hairlines ruled in it */
+  --ink: #1b2238;
+  --ink-2: rgba(27, 34, 56, 0.84);
+  --ink-3: rgba(27, 34, 56, 0.64);
+  --rule: #cfc7b6;
+  /* oxblood, ink blue */
+  --accent: #a33a22;
+  --accent-2: #2f5d86;
+  --on-accent: #fcfaf5;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .15 0 0 0 0 .3 0 0 0 .9 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 
-  --grain-opacity: 0.5;
+  --grain-opacity: 0.16;
   /* open page between sections: the camera travels, nothing else competes */
   --gap-section: 18svh;
 
-  --font-label: var(--font-hand), "Segoe Print", cursive;
+  /* labels are small caps in the body face, like a journal's running heads */
+  --font-label: var(--font-body), system-ui, sans-serif;
   --gutter: clamp(1.25rem, 6vw, 6.5rem);
-  --blob: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  --blob-2: 15px 225px 15px 255px / 255px 15px 225px 15px;
-  /* tier 2 (outlined): a softer, almost-rectangular hand-drawn corner */
-  --radius-soft: 14px 10px 16px 12px;
-  --line-soft: color-mix(in srgb, var(--ink) 48%, transparent);
+  /* printed corners: barely rounded, all the same */
+  --blob: 2px;
+  --blob-2: 2px;
+  --radius-soft: 2px;
+  --line-soft: var(--rule);
+  /* a sheet with two more stacked behind it */
+  --stack: 5px 5px 0 -1px var(--paper-2), 5px 5px 0 0 var(--rule), 10px 10px 0 -1px var(--paper-3), 10px 10px 0 0 var(--rule);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
-/* dark = the same sketchbook with the colours inverted: chalk on navy paper.
+/* dark = the same journal at night: pale ink on deep-navy sheets.
    ONLY tokens change here. No component may have a dark-specific rule. */
 :root[data-theme="dark"] {
-  --bg: #0d1634;
-  --surface: #17224a;
-  --paper: #131e44;
-  --paper-2: #19254e;
-  --paper-3: #1f2c58;
-  --paper-hi: #1c2952;
-  --ink: #e9d9b4;
-  --ink-2: rgba(233, 217, 180, 0.86);
-  --ink-3: rgba(233, 217, 180, 0.64);
-  --accent: #e08a5e;
-  --accent-2: #7fb2cf;
-  --on-accent: #0d1634;
+  --bg: #0e1220;
+  --surface: #161c2e;
+  --paper: #161c2e;
+  --paper-2: #1b2236;
+  --paper-3: #20283e;
+  --paper-hi: #1d2439;
+  --ink: #ece6d8;
+  --ink-2: rgba(236, 230, 216, 0.86);
+  --ink-3: rgba(236, 230, 216, 0.66);
+  --rule: #3a4258;
+  --accent: #e2876a;
+  --accent-2: #8fb6d6;
+  --on-accent: #0e1220;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .85 0 0 0 0 .7 0 0 0 .9 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grain-opacity: 0.2;
+  --grain-opacity: 0.1;
   color-scheme: dark;
 }
 
@@ -122,12 +127,6 @@ em {
   outline: 2px dashed var(--accent);
   outline-offset: 4px;
   border-radius: 4px;
-}
-
-.defs {
-  position: absolute;
-  width: 0;
-  height: 0;
 }
 
 /* ── the 3D backdrop ─────────────────────────────────────────────────── */
@@ -221,10 +220,12 @@ main {
   gap: 0.7rem;
   margin-bottom: 1.8rem;
   font-family: var(--font-label);
-  font-size: 1.5rem;
-  line-height: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
-  transform: rotate(-2deg);
 }
 .eyebrow__n {
   font-size: 0.8em;
@@ -234,42 +235,35 @@ main {
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Surfaces — sketched by day, extruded neon by night
+   Surfaces — printed sheets and hairline rules
    ════════════════════════════════════════════════════════════════════════ */
 .card {
   position: relative;
   border-radius: var(--blob);
   isolation: isolate;
 }
-/* paper with a wobbly ink border */
+/* tier 1: a sheet ruled in ink, with two more stacked behind it */
 .card::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--surface);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--ink);
   border-radius: inherit;
-  filter: url(#sketch);
+  box-shadow: var(--stack);
   pointer-events: none;
 }
-/* cross-hatched drop shadow */
 .card::after {
-  content: "";
-  position: absolute;
-  inset: 9px -9px -9px 9px;
-  z-index: -2;
-  border-radius: inherit;
-  background: repeating-linear-gradient(-45deg, var(--ink) 0 1.2px, transparent 1.2px 6px);
-  opacity: 0.32;
-  pointer-events: none;
+  display: none;
 }
 
 /* Tier 2 — outlined. Repeated items (past roles, tool groups, papers): a thin
    wobbly line and nothing else. No hatched shadow, no tilt. See §4.6. */
 .card--quiet::before {
   background: transparent;
-  border: 1.5px solid var(--line-soft);
+  border: 1px solid var(--rule);
+  box-shadow: none;
 }
 .card--quiet::after {
   display: none;
@@ -289,7 +283,7 @@ main {
   font-weight: 600;
   text-decoration: none;
   color: var(--ink);
-  border: 1.5px solid var(--line-soft);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-soft);
   background: transparent;
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.25s, border-color 0.25s;
@@ -300,19 +294,17 @@ main {
 }
 /* tier 1: the one button a section wants you to press */
 .btn--primary {
-  border: 2px solid var(--ink);
-  border-radius: var(--blob);
+  border: 1px solid var(--ink);
   background: var(--ink);
-  color: var(--bg);
-  box-shadow: 4px 5px 0 var(--accent);
+  color: var(--paper);
 }
 .btn--primary:hover {
-  transform: translate(-2px, -3px) rotate(-1deg);
-  box-shadow: 7px 9px 0 var(--accent);
+  transform: translateY(-2px);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .btn--primary:active {
-  transform: translate(3px, 4px);
-  box-shadow: 1px 1px 0 var(--accent);
+  transform: translateY(1px);
 }
 .btn--sm {
   padding: 0.5rem 0.95rem;
@@ -361,13 +353,12 @@ main {
   display: grid;
   place-items: center;
   cursor: pointer;
-  border: 1.5px solid var(--line-soft);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-soft);
   background: var(--bg);
   transition: transform 0.3s var(--ease), border-color 0.3s;
 }
 .theme-toggle:hover {
-  transform: rotate(-8deg);
   border-color: var(--ink);
 }
 .theme-toggle svg {
@@ -416,7 +407,7 @@ main {
   align-items: center;
   gap: 2rem;
   padding: 0 calc(clamp(0.9rem, 2.5vw, 1.8rem) + 4.2rem) 0 var(--gutter);
-  border-bottom: 1.5px dashed transparent;
+  border-bottom: 1px solid transparent;
   transition: background 0.5s var(--ease), border-color 0.5s var(--ease);
 }
 .topnav.is-scrolled,
@@ -477,7 +468,7 @@ main {
   font-weight: 600;
   cursor: pointer;
   background: transparent;
-  border: 1.5px solid var(--line-soft);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-soft);
 }
 @media (max-width: 720px) {
@@ -558,7 +549,11 @@ main {
   justify-items: center;
   gap: 0.3rem;
   font-family: var(--font-label);
-  font-size: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--ink-2);
   text-decoration: none;
 }
@@ -666,8 +661,11 @@ main {
 }
 .stop__period {
   font-family: var(--font-label);
-  font-size: 1.3rem;
-  line-height: 1.1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .stop__now {
@@ -758,12 +756,20 @@ main {
   left: 0;
   color: var(--accent);
   font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .stop__skills-label {
   margin-top: 0.3rem;
   font-family: var(--font-label);
-  font-size: 1.25rem;
-  line-height: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -788,7 +794,11 @@ main {
 .degree__meta {
   margin-top: 0.6rem;
   font-family: var(--font-label);
-  font-size: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--ink-2);
 }
 .degree__blurb {
@@ -802,18 +812,21 @@ main {
 .edu__label {
   margin-bottom: 1.4rem;
   font-family: var(--font-label);
-  font-size: 1.5rem;
-  line-height: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 /* tier 3: medals and prizes are a written list, not badges */
 .honours {
   margin-top: 2.4rem;
-  border-top: 1.5px dashed var(--line-soft);
+  border-top: 1px solid var(--rule);
 }
 .honours li {
   padding: 1.1rem 0 1.2rem;
-  border-bottom: 1.5px dashed var(--line-soft);
+  border-bottom: 1px solid var(--rule);
 }
 .honours__title {
   display: flex;
@@ -829,8 +842,11 @@ main {
 }
 .honours__title span {
   font-family: var(--font-label);
-  font-size: 1.2rem;
-  line-height: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .honours__desc {
@@ -1112,8 +1128,11 @@ main {
 }
 .case__context {
   font-family: var(--font-label);
-  font-size: 1.3rem;
-  line-height: 1.1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .case__name {
@@ -1144,7 +1163,7 @@ main {
 }
 .case__story > div {
   padding-top: 0.8rem;
-  border-top: 1.5px dashed var(--line-soft);
+  border-top: 1px solid var(--rule);
 }
 .case__story dt {
   margin-bottom: 0.3rem;
@@ -1178,7 +1197,7 @@ main {
   grid-template-columns: auto 1fr;
   gap: 0.6rem 2.5rem;
   padding-top: 1.4rem;
-  border-top: 1.5px dashed var(--line-soft);
+  border-top: 1px solid var(--rule);
   color: var(--ink-2);
 }
 .also__k {
@@ -1306,8 +1325,11 @@ main {
 .pnode__n {
   display: none;
   font-family: var(--font-label);
-  font-size: 1.2rem;
-  line-height: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .pnode__name {
@@ -1635,7 +1657,7 @@ main {
   gap: 1.4rem;
   margin-top: 3rem;
   padding-top: 1.4rem;
-  border-top: 1.5px dashed var(--line-soft);
+  border-top: 1px solid var(--rule);
   font-size: 0.92rem;
   line-height: 1.45;
   color: var(--ink-2);
@@ -1690,8 +1712,11 @@ main {
 }
 .kit__note {
   font-family: var(--font-label);
-  font-size: 1.15rem;
-  line-height: 1.1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 1.2rem;
 }
@@ -1732,8 +1757,11 @@ main {
 }
 .post__meta {
   font-family: var(--font-label);
-  font-size: 1.15rem;
-  line-height: 1.2;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .post__title {
@@ -1838,7 +1866,11 @@ main {
 }
 .phud__total {
   font-family: var(--font-label);
-  font-size: 0.32em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--ink-3);
 }
 .phud__controls {
@@ -1859,7 +1891,7 @@ main {
   cursor: pointer;
   color: var(--ink);
   background: var(--bg);
-  border: 1.5px solid var(--line-soft);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-soft);
   transition: transform 0.45s var(--ease), border-color 0.25s, background 0.25s;
 }
@@ -1991,7 +2023,11 @@ main {
 }
 .veil span {
   font-family: var(--font-label);
-  font-size: 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .veil b {

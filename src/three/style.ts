@@ -12,8 +12,8 @@ import * as THREE from "three";
 export type ThemeName = "light" | "dark";
 
 export const PALETTE = {
-  light: { bg: 0xefe3c8, ink: 0x17264d, accent: 0xc2552d },
-  dark: { bg: 0x0d1634, ink: 0xe9d9b4, accent: 0xe08a5e },
+  light: { bg: 0xebe6db, ink: 0x1b2238, accent: 0xa33a22 },
+  dark: { bg: 0x0e1220, ink: 0xece6d8, accent: 0xe2876a },
 } as const;
 
 /** Uniforms shared (by reference) between every material. */

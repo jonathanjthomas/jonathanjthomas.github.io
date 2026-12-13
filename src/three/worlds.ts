@@ -13,12 +13,12 @@ export type World = {
 };
 
 // washes: [light theme, dark theme]
-export const PAPER: [number, number] = [0xf6ecd6, 0x18244c];
-export const SAND: [number, number] = [0xe4d3ad, 0x212d56];
-export const WASH_BLUE: [number, number] = [0xb9cdd6, 0x2a4a70];
-export const WASH_RED: [number, number] = [0xdf9f80, 0x6e3d2e];
+export const PAPER: [number, number] = [0xfcfaf5, 0x1b2236];
+export const SAND: [number, number] = [0xe3ddd0, 0x252d44];
+export const WASH_BLUE: [number, number] = [0xc4d3e0, 0x2b4361];
+export const WASH_RED: [number, number] = [0xd9a18f, 0x5e3328];
 export const WASH_GREEN: [number, number] = [0xa9bb8c, 0x33503f];
-export const ACCENT: [number, number] = [0xc2552d, 0xd9744a];
+export const ACCENT: [number, number] = [0xa33a22, 0xe2876a];
 
 export const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0);
 
@@ -137,7 +137,7 @@ export function createCareer(): World {
       }
   net.add(new THREE.LineSegments(segs(linkPts), lineMat({ amp: 0.012, opacity: 0.45 })));
 
-  const pulseMat = flat(0xc2552d, 0xe08a5e);
+  const pulseMat = flat(0xa33a22, 0xe2876a);
   const pulseGeo = new THREE.SphereGeometry(0.055, 10, 8);
   const pulses = Array.from({ length: 16 }, () => {
     const m = new THREE.Mesh(pulseGeo, pulseMat);
@@ -188,7 +188,7 @@ export function createPapers(): World {
   const group = new THREE.Group();
   const r = rng(21);
   const sheetGeo = new THREE.PlaneGeometry(1, 1.414);
-  const sheetMat = fill(0xfaf3e2, 0x1b2850, { side: THREE.DoubleSide, hatch: 0.35 });
+  const sheetMat = fill(0xfcfaf5, 0x1b2236, { side: THREE.DoubleSide, hatch: 0.35 });
   const border = new THREE.EdgesGeometry(sheetGeo);
 
   // a few different "typeset" pages
@@ -284,7 +284,7 @@ export function createUniverse(count: number) {
   const red = fill(...WASH_RED);
   const green = fill(...WASH_GREEN);
   const accent = fill(...ACCENT);
-  const core = flat(0xc2552d, 0xe08a5e);
+  const core = flat(0xa33a22, 0xe2876a);
 
   type Planet = { g: THREE.Group; tick: (t: number) => void };
   const makers: Array<() => Planet> = [

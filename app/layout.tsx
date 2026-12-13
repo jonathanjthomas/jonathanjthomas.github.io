@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Fraunces, Instrument_Sans } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "next/font/google";
 import { site } from "@/content";
 import "./globals.css";
 
@@ -17,13 +17,6 @@ const body = Instrument_Sans({
   display: "swap",
 });
 
-const hand = Caveat({
-  subsets: ["latin"],
-  variable: "--font-hand",
-  display: "swap",
-  preload: false,
-});
-
 export const metadata: Metadata = {
   title: `${site.name} — ${site.title}`,
   description: `${site.name} is an ${site.title} at Bayut & dubizzle. Experience, publications and projects.`,
@@ -34,8 +27,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efe3c8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1230" },
+    { media: "(prefers-color-scheme: light)", color: "#ebe6db" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1220" },
   ],
 };
 
@@ -50,7 +43,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${hand.variable}`}
+      className={`${display.variable} ${body.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

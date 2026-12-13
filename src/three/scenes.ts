@@ -75,7 +75,7 @@ export function createHalo(): World {
 
   // facts travelling along the edges
   const pulseGeo = new THREE.SphereGeometry(0.06, 10, 8);
-  const pulseMat = flat(0xc2552d, 0xe08a5e);
+  const pulseMat = flat(0xa33a22, 0xe2876a);
   const pulses = Array.from({ length: 10 }, (_, i) => {
     const m = new THREE.Mesh(pulseGeo, pulseMat);
     m.visible = false;
