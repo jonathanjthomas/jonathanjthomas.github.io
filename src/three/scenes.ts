@@ -22,7 +22,7 @@ function paperPlane(mat: THREE.Material) {
 }
 
 // ───────────────────────────────────────────────────────────────────────────
-// Hello — a knowledge graph that draws itself into a halo around the greeting
+// Hello — a knowledge graph that draws itself into a halo beside the greeting
 // ───────────────────────────────────────────────────────────────────────────
 export function createHalo(): World {
   const group = new THREE.Group();
@@ -83,15 +83,14 @@ export function createHalo(): World {
     return { m, link: Math.floor(r() * links.length), k: i / 10, speed: 0.25 + r() * 0.3 };
   });
 
-  // on portrait screens the halo sits above the text, so it gets a heart
+  // the halo stands on its own beside the text, so it gets a heart
   const core = new THREE.Group();
   const coreMesh = prop(new THREE.IcosahedronGeometry(1.5, 0), accent, { angle: 1 });
   core.add(coreMesh);
+  group.add(core);
   const spokes: number[] = [];
   for (let i = 0; i < N; i += 5) spokes.push(0, 0, 0, ...nodes[i].p.toArray());
-  core.add(new THREE.LineSegments(segs(spokes), lineMat({ amp: 0.02, opacity: 0.45 })));
-  core.visible = false;
-  group.add(core);
+  ring.add(new THREE.LineSegments(segs(spokes), lineMat({ amp: 0.02, opacity: 0.45 })));
 
   let age = 0;
   const easeOutBack = (x: number) => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2);
@@ -99,7 +98,10 @@ export function createHalo(): World {
   return {
     group,
     setLayout(mobile) {
-      core.visible = mobile;
+      // desktop: a round halo that fits the right half of the frame;
+      // portrait: the wide band above the text, as before
+      ring.scale.set(mobile ? 1 : 0.47, mobile ? 1 : 0.76, 1);
+      core.scale.setScalar(mobile ? 1 : 0.5);
     },
     update(t, dt) {
       age += dt;

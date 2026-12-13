@@ -39,7 +39,7 @@ const smoother = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
  * has the other side. `lens` is [desktop x, mobile y] in NDC units.
  */
 const FRAMING: Record<string, { look: [number, number, number]; cam: [number, number, number]; lens: [number, number]; mobileFar?: number }> = {
-  hello: { look: [0, 0, 0], cam: [0, 0, 14.5], lens: [0, 0.46], mobileFar: 2.5 },
+  hello: { look: [0, 0, 0], cam: [0, 0, 14.5], lens: [0.5, 0.46], mobileFar: 2.5 },
   experience: { look: [0, 2.9, 0], cam: [0, 2.4, 16.5], lens: [0.5, 0.52] },
   toolbox: { look: [0, -1.0, 0], cam: [0, 0.6, 16], lens: [0.5, 0.5] },
   research: { look: [0, 0, 0], cam: [0, 0, 14], lens: [0, 0] },
