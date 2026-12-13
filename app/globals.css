@@ -1603,6 +1603,228 @@ main {
 .hero .lede {
   max-width: 34rem;
 }
+/* ── the printer's mark: initials, then one line through the work ─────── */
+.hero {
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.plate {
+  margin: 0 0 0 auto;
+  width: min(100%, 27rem, 36vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  outline: none;
+}
+.plate__frame {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: var(--stack);
+}
+.plate__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0.7rem;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+.plate:focus-visible .plate__frame {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.plate__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plate__caption {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+.plate__fig {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-right: 0.3rem;
+}
+
+/* the initials: outlined first, then filled with ink */
+.ik-letters {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 118px;
+  letter-spacing: -0.02em;
+  fill: var(--ink);
+  fill-opacity: 0;
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: ik-letters 2s var(--ease) 0.2s forwards;
+}
+@keyframes ik-letters {
+  70% {
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+/* the pen line */
+.ik-line,
+.ik-trace {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ik-line {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.ik-thin {
+  stroke-width: 1;
+  opacity: 0.45;
+}
+.ik-node {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.ik-node--hot {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.ik-node--end {
+  fill: var(--ink);
+  stroke: none;
+}
+.ik-hit {
+  fill: transparent;
+}
+.ik-label {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+/* frame 1: drawn in order; each piece starts where the last one stopped */
+.ik-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ik-draw calc(var(--d) * 1s) ease-in-out forwards;
+  animation-delay: calc(var(--o) * 1s);
+}
+.ik-draw--even {
+  animation-timing-function: linear;
+}
+.ik-draw--fall {
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.ik-fade {
+  opacity: 0;
+  animation: ik-fade 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--o) * 1s);
+}
+.ik-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: ik-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(var(--o) * 1s);
+}
+@keyframes ik-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ik-fade {
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes ik-pop {
+  to {
+    transform: scale(1);
+  }
+}
+
+/* frame 2: idle — a short oxblood glint runs along one piece at a time */
+.ik-trace {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-dasharray: 0.08 1.2;
+  stroke-dashoffset: 0.08;
+  opacity: 0;
+  animation: ik-trace 14s linear infinite;
+  animation-delay: calc(7.5s + var(--o) * 3.5s);
+}
+@keyframes ik-trace {
+  0% {
+    stroke-dashoffset: 0.08;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  20% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  22%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+/* frame 3: hover a piece, or focus the plate — it re-inks and names itself */
+.ik-piece:hover .ik-trace {
+  animation: ik-run 1.6s var(--ease) infinite;
+}
+@keyframes ik-run {
+  from {
+    stroke-dashoffset: 0.08;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+}
+.ik-piece:hover .ik-label,
+.plate:focus-visible .ik-label {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ik-letters,
+  .ik-draw,
+  .ik-fade,
+  .ik-pop {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    transform: none;
+  }
+  .ik-fade {
+    opacity: 0.45;
+  }
+  .ik-trace {
+    display: none;
+  }
+}
+
 /* tier 3: the proof row is written, not boxed */
 .proof {
   display: grid;
@@ -1775,9 +1997,16 @@ main {
 /* every world is a clickable pin */
 
 @media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  /* the plate sits above the text, a little smaller */
   .hero {
-    align-items: flex-end;
-    padding-top: 46svh;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 6.5rem;
+  }
+  .plate {
+    order: -1;
+    margin: 0 auto;
+    width: min(100%, 17rem);
   }
   .hero__inner {
     width: 100%;

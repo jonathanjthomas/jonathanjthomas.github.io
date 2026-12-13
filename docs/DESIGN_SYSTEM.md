@@ -15,7 +15,7 @@ exactly how to add to it without breaking it.
 7. [Modelling set pieces](#7-modelling-set-pieces)
 8. [GSAP and DOM motion](#8-gsap-and-dom-motion)
 9. [DOM components](#9-dom-components)
-10. [The opening folio](#10-the-opening-folio)
+10. [The printer's mark](#10-the-printers-mark)
 11. [The projects carousel](#11-the-projects-carousel)
 12. [Responsive, accessibility, performance](#12-responsive-accessibility-performance)
 13. [Recipes](#13-recipes)
@@ -35,9 +35,10 @@ washes.
 - **Dark theme**: the *same pages* at night, pale ink on deep navy. Nothing
   else changes. Dark is a palette swap, not a second design.
 
-Three moments are 3D: the opening folio (§10), the pages drifting past the
-research journal, and one small figure per project in the carousel (§11).
-Everything else is typography on paper.
+The hero opens with an inked printer's mark (§10). Two
+moments are 3D: the pages drifting past the research journal, and one small
+figure per project in the carousel (§11). Everything else is typography on
+paper.
 
 Tone: professional, quiet, exact. Printed, never fussy.
 
@@ -66,11 +67,10 @@ These were decided by the site's owner. Do not relitigate them.
 8. **Fast first paint.** Text and CSS render with no JavaScript. Three.js is
    loaded lazily after first paint. Don't import `three` from anything that is
    not under `src/three/` or dynamically imported.
-9. **No likeness of the owner.** No photo, portrait, avatar or caricature of
-   Jonathan anywhere on the site or in the repository. (A 3D avatar and a
-   photo-derived sketch were both tried and removed.)
-12. **No pencil-sketch styling.** The sepia sketchbook (wobbly borders,
-   hatched shadows, tilt, Caveat) was retired in favour of the journal.
+9. **No likeness of the owner.** No photograph, portrait, avatar or
+   caricature of Jonathan on the site or in the repository. A 3D avatar, a
+   photo-derived sketch and two hand-drawn portraits were all tried and
+   rejected. The hero stands for him with a printer's mark instead (§10).
 10. **Give things room.** When in doubt, add space, not content. See §4.5.
 11. Commits are attributed to the repository owner only — no co-author trailers.
 
@@ -93,10 +93,10 @@ Three.js for the scene, GSAP + ScrollTrigger for DOM motion, plain CSS.
 | `src/components/TopNav.tsx` | The running head: name, current chapter, Contents list, theme switch. Hides on scroll down. |
 | `src/components/ThemeToggle.tsx` | Theme switch with a circular view-transition (rendered inside the running head). |
 | `src/components/Pathway.tsx` | Expanding career stops. |
+| `src/components/PressMark.tsx` | The hero's printer's mark: inked initials and one line through the work, CSS-animated SVG. |
 | `src/components/ProjectCarousel.tsx` | Selected work: figure plate + scroll-snap slides, buttons, dots, keys. |
 | `src/three/style.ts` | **The engraving shaders and material helpers.** |
 | `src/three/engine.ts` | Renderer, station layout, camera choreography for the page backdrop. |
-| `src/three/scenes.ts` | The opening folio. |
 | `src/three/worlds.ts` | Shared washes, and the drifting research pages. |
 | `src/three/figures.ts` | The carousel's per-project figures, on their own small canvas. |
 
@@ -575,7 +575,7 @@ All in `app/globals.css`. Compose these before inventing new ones.
 | --- | --- | --- |
 | `.section` | Full-height section | Needs `id` + `data-station`. |
 | `.sheet` (+ `--cv`, `--work`, `--contact`) | A chapter set as a journal sheet | Eyebrow over a hairline, title over a double rule. |
-| `.col`, `.col--left` | The hero's text column | Keeps to the side opposite the 3D folio. |
+| `.col`, `.col--left` | The hero's text column | Keeps to the side opposite the printer's mark. |
 | `.eyebrow` (+ `.eyebrow__n`) | Numbered small-caps label above a heading | Use the `<Eyebrow n="03">` helper. |
 | `.title`, `.title--xl` | Section heading | One `<em>` for the accent word(s). |
 | `.lede` | Intro paragraph | |
@@ -587,6 +587,7 @@ All in `app/globals.css`. Compose these before inventing new ones.
 | `.journal`, `.ref`, `.thumb` | The academic page, a reference, a CSS-drawn paper thumbnail | The model for everything else. |
 | `.carousel`, `.plate`, `.slide` | The projects carousel | §11. |
 | `.runhead` | The running head | `TopNav.tsx`. |
+| `.plate`, `.ik-*` | The hero's printer's mark | §10. |
 
 **Building a new component:** background `var(--paper)`, border
 `1px solid var(--rule)`, radius `2px`, label in small caps, heading in
@@ -595,29 +596,34 @@ it with `--paper-2` or rules it in ink, not one that moves it about.
 
 ---
 
-## 10. The opening folio
+## 10. The printer's mark
 
 The first screen leads with proof: who, where, what you build, two actions and
-a set row of three facts (`site.proof`). Beside it, a **journal lies open on
-the desk and an evidence graph pops up out of its pages** (`createHalo` in
-`scenes.ts`): small evidence nodes on thin stems, joined by hairlines, feeding
-one oxblood claim at the top — the owner's research, as an object.
+a set row of three facts (`site.proof`). Opposite it, where an old journal sets
+its printer's mark, is a plate (`PressMark.tsx`): the initials **JJT** in the
+display serif, and one continuous pen line that runs out of them through
+three small drawings, each a part of the work:
 
-- **Intro, in four beats (about four seconds):** the leaves open from
-  standing to a shallow V; nodes rise on their stems one after another; the
-  claim lifts to the top; links draw in and facts start to travel along them.
-- **Idle:** the folio turns a few degrees with a slow sine; nodes bob; the
-  camera drifts slightly with the pointer. Scrolling away tips it back.
-- Stem and link geometry is rewritten while it grows, with `amp` ≈ 0.002–0.004
-  so the wobble shader stays still.
-- On portrait screens the folio sits above the text (`lens[1]`).
-- The DOM half is CSS-only (`.hero__in`, `rise`, `fade-up`) so it animates
-  before any JavaScript loads.
+- **Models:** the line knots into a graph; one node is oxblood.
+- **Dubai:** it drops to a baseline and rises into a skyline.
+- **Training:** off the end of the skyline it falls and flattens, a loss curve.
 
-Use this as the pattern for any future "intro" moment: staged, a few seconds,
-then settle into slow idle motion. Never loop the intro.
+All colours are journal tokens (`--ink`, `--accent`, `--paper`, `--rule`).
+**Frames, all CSS** (so they run before any JavaScript):
 
-**Research pages.** Behind the research journal, loose manuscript pages
+1. The letters are outlined, then filled; the line then draws through each
+   piece in turn (`--o` start, `--d` duration), the nodes popping in as it
+   passes. Each piece starts exactly where the last one stopped.
+2. Idle: a short oxblood glint travels along one piece at a time, on a 14s
+   loop (`.ik-trace`).
+3. Hovering a piece re-inks it and shows its small-caps label; keyboard focus
+   on the plate shows all labels.
+
+Reduced motion shows the finished drawing, still. On narrow screens the plate
+sits above the text at up to 17rem wide. To add a piece, cut the line where it
+should branch and continue the next path from the same point.
+
+**Research pages.** The 3D scene no longer has a hero piece. Behind the research journal, loose manuscript pages
 (`createPapers` in `worlds.ts`) with a soft curl fall past the margins like
 leaves: drift down, sway, rock. Their print follows the curl.
 

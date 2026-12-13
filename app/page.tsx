@@ -1,5 +1,6 @@
 import Motion from "@/components/Motion";
 import Pathway from "@/components/Pathway";
+import PressMark from "@/components/PressMark";
 import ProjectCarousel from "@/components/ProjectCarousel";
 import TopNav from "@/components/TopNav";
 import Stage from "@/components/Stage";
@@ -103,6 +104,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
+          <PressMark caption={site.markCaption} />
           <a className="scroll-cue hero__in" href="#work" style={{ "--d": "1.2s" } as React.CSSProperties}>
             <span>scroll</span>
             <svg viewBox="0 0 16 40" aria-hidden="true">
