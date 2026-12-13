@@ -654,6 +654,10 @@ planet shapes in `createUniverse`; a seventh project reuses the first.
 **Responsive.** Two modes, chosen by aspect ratio (`aspect < 1` in the engine,
 `@media (max-aspect-ratio: 1/1), (max-width: 760px)` in CSS): side-by-side, or
 scene-on-top. Test 1440×900, 1024×768 and 375×812.
+Text columns never pass 46vw on desktop (the hero included). The top bar
+folds into Menu below 720px; the hero's proof row stacks into lines below
+1180px. Previewing in a hidden or throttled browser pane pauses or slows the
+CSS and WebGL intros, so judge motion only in a visible, focused window.
 
 **Accessibility.**
 
