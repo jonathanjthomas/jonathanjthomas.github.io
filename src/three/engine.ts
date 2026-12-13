@@ -8,7 +8,6 @@
  * See docs/DESIGN_SYSTEM.md §6 for how to add a station.
  */
 import * as THREE from "three";
-import { createHalo } from "./scenes";
 import { applyTheme, G, PALETTE, type ThemeName } from "./style";
 import { createPapers, type World } from "./worlds";
 
@@ -38,7 +37,8 @@ const smoother = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
  * has the other side. `lens` is [desktop x, mobile y] in NDC units.
  */
 const FRAMING: Record<string, { look: [number, number, number]; cam: [number, number, number]; lens: [number, number]; mobileFar?: number }> = {
-  hello: { look: [0, 0, 0], cam: [0, 0, 14.5], lens: [0.5, 0.46], mobileFar: 2.5 },
+  // the hero carries its own illustrated portrait, so the camera rests on plain desk
+  hello: { look: [0, 0, 0], cam: [0, 0, 14], lens: [0, 0] },
   // stations with no set piece: the camera rests over plain desk while the sheets are read
   work: { look: [0, 0, 0], cam: [0, 0, 14], lens: [0, 0] },
   experience: { look: [0, 0, 0], cam: [0, 0, 14], lens: [0, 0] },
@@ -64,7 +64,6 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions) {
   // ── stations ─────────────────────────────────────────────────────────────
   const ids = opts.stations;
   const makers: Record<string, () => World> = {
-    hello: createHalo,
     research: createPapers,
   };
 
