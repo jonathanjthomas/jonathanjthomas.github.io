@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { sections, site } from "@/content";
+import { navHidden, sections, site } from "@/content";
 
 /**
  * A quiet, labelled bar across the top: your name on the left, the chapters on
@@ -38,6 +38,9 @@ export default function TopNav() {
     setOpen(false);
   };
 
+  // the projects universe belongs to Work
+  const current = sections[active]?.id === "projects" ? sections.findIndex((s) => s.id === "work") : active;
+
   return (
     <header className={`topnav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <a className="topnav__name" href="#hello" onClick={go("hello")}>
@@ -55,13 +58,13 @@ export default function TopNav() {
       <nav id="topnav-links" className="topnav__links" aria-label="Sections">
         <ol>
           {sections.map((s, i) =>
-            s.id === "hello" ? null : (
+            navHidden.includes(s.id) ? null : (
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
                   onClick={go(s.id)}
-                  className={i === active ? "is-active" : undefined}
-                  aria-current={i === active ? "location" : undefined}
+                  className={i === current ? "is-active" : undefined}
+                  aria-current={i === current ? "location" : undefined}
                 >
                   {s.label}
                 </a>

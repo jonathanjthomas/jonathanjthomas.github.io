@@ -1074,13 +1074,140 @@ main {
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   05 Projects — the journey
+   Work — case cards, read on plain paper
+   ════════════════════════════════════════════════════════════════════════ */
+.work {
+  display: block;
+}
+.work__inner {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(2.2rem, 4vw, 3.2rem);
+}
+.work__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+.work__head .title {
+  margin-bottom: 0;
+  max-width: 40rem;
+}
+.case {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.6rem, 3vw, 2.3rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+.case--featured {
+  gap: 1.3rem;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.6rem, 4vw, 3.2rem);
+}
+.case__context {
+  font-family: var(--font-label);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.case__name {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.9rem);
+  font-weight: 520;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.case--featured .case__name {
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.7rem);
+}
+.case__tagline {
+  margin-top: -0.6rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink-2);
+}
+.case__story {
+  margin: 0.4rem 0 0.2rem;
+  display: grid;
+  gap: 1.1rem;
+}
+.case--featured .case__story {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.4rem 2.6rem;
+}
+.case__story > div {
+  padding-top: 0.8rem;
+  border-top: 1.5px dashed var(--line-soft);
+}
+.case__story dt {
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.case__story dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+.case__result dd {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.case--featured .case__result dd {
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem);
+}
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2rem;
+}
+/* tier 3: the rest of the shelf, in words */
+.also {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 2.5rem;
+  padding-top: 1.4rem;
+  border-top: 1.5px dashed var(--line-soft);
+  color: var(--ink-2);
+}
+.also__k {
+  padding-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.also ul {
+  display: grid;
+  gap: 0.5rem;
+}
+.also a {
+  font-weight: 600;
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--accent);
+}
+@media (max-width: 700px) {
+  .also {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   Universe — the projects journey
    ════════════════════════════════════════════════════════════════════════ */
 .projects {
   display: block;
   padding: 0;
-  /* most of a screen of scroll per world, plus the opening view and the overview */
-  height: calc((var(--stops) + 2) * 85svh + 100svh);
+  /* a third of a screen of scroll per world, plus the opening view and the
+     overview: the case cards in Work carry the detail, this is the flyover */
+  height: calc((var(--stops) + 2) * 30svh + 100svh);
 }
 .projects__sticky {
   position: sticky;
@@ -1392,6 +1519,9 @@ main {
   .hero {
     padding-bottom: 6.5rem;
   }
+  .work {
+    padding-top: clamp(6rem, 14vh, 9rem);
+  }
   .col,
   .col--wide,
   .col--right {
@@ -1699,6 +1829,7 @@ main {
   gap: 0.9rem;
   pointer-events: auto;
 }
+/* tier 2: the journey's controls are quiet outlines on a paper backing */
 .phud__btn {
   display: inline-flex;
   align-items: center;
@@ -1709,22 +1840,17 @@ main {
   font-size: 0.95rem;
   cursor: pointer;
   color: var(--ink);
-  background: var(--surface);
-  border: 2px solid var(--ink);
-  border-radius: var(--blob);
-  box-shadow: 3px 4px 0 var(--ink);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.25s;
-}
-.phud__btn:nth-child(even) {
-  border-radius: var(--blob-2);
+  background: var(--bg);
+  border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius-soft);
+  transition: transform 0.45s var(--ease), border-color 0.25s, background 0.25s;
 }
 .phud__btn:hover {
-  transform: translate(-1px, -3px);
-  box-shadow: 5px 7px 0 var(--ink);
+  transform: translateY(-2px);
+  border-color: var(--ink);
 }
 .phud__btn:active {
-  transform: translate(2px, 3px);
-  box-shadow: 1px 1px 0 var(--ink);
+  transform: translateY(1px);
 }
 .phud__btn--icon {
   width: 2.75rem;

@@ -40,6 +40,8 @@ const smoother = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
  */
 const FRAMING: Record<string, { look: [number, number, number]; cam: [number, number, number]; lens: [number, number]; mobileFar?: number }> = {
   hello: { look: [0, 0, 0], cam: [0, 0, 14.5], lens: [0.5, 0.46], mobileFar: 2.5 },
+  // Work is read on plain paper: no set piece, the camera just rests between the halo and the universe
+  work: { look: [0, 0, 0], cam: [0, 0, 14], lens: [0, 0] },
   experience: { look: [0, 2.9, 0], cam: [0, 2.4, 16.5], lens: [0.5, 0.52] },
   toolbox: { look: [0, -1.0, 0], cam: [0, 0.6, 16], lens: [0.5, 0.5] },
   research: { look: [0, 0, 0], cam: [0, 0, 14], lens: [0, 0] },

@@ -44,12 +44,16 @@ export const contactLinks = [
 /** Page order. Each id is a <section id> and a camera station in src/three/engine.ts. */
 export const sections = [
   { id: "hello", label: "Hello" },
-  { id: "projects", label: "Work" },
+  { id: "work", label: "Work" },
+  { id: "projects", label: "Universe" },
   { id: "experience", label: "Experience" },
   { id: "research", label: "Research" },
   { id: "toolbox", label: "Toolbox" },
   { id: "contact", label: "Contact" },
 ] as const;
+
+/** Chapters listed in the top bar. The projects universe is part of Work, so it isn't listed. */
+export const navHidden: readonly string[] = ["hello", "projects"];
 
 export type Role = {
   id: string;
@@ -217,6 +221,14 @@ export type Project = {
   tagline: string;
   description: string;
   tags: string[];
+  /** Where it happened, in a few words (shown above the name). */
+  context: string;
+  /** Selected work: "featured" gets the tier 1 card, "selected" a tier 2 card, "more" a line under them. */
+  rank: "featured" | "selected" | "more";
+  /** PLACEHOLDER where empty — why it needed building. Hidden when empty. */
+  problem?: string;
+  approach: string;
+  result: string;
   /** PLACEHOLDER — these all point at the GitHub profile; swap in each repository */
   github: string;
 };
@@ -225,6 +237,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "KG-RAG Fact-Checker",
+    context: "Dissertation · AAAI & PRICAI",
+    rank: "selected",
+    approach: "Evidence retrieval over knowledge graphs, with Transformer NER and a distilled Llama 3.2 1B replacing large LLMs to make graph construction cheap.",
+    result: "Two peer-reviewed papers; an AVeriTeC score of 0.57, 0.46 above the baseline.",
     tagline: "Knowledge-graph retrieval for claim verification",
     description:
       "My dissertation and the basis of both papers: evidence retrieval over knowledge graphs, with Transformer NER and a distilled Llama 3.2 1B replacing large LLMs to make graph construction cheap.",
@@ -233,6 +249,11 @@ export const projects: Project[] = [
   },
   {
     name: "On-Device Scam Detection",
+    context: "UST Global",
+    rank: "featured",
+    problem: "", // PLACEHOLDER — why scam detection had to run on the phone, not a server
+    approach: "Synthetic data generation, QLoRA fine-tuning and quantisation, shipped with ONNX Runtime inside a React Native app.",
+    result: "98% smaller and 5% more accurate than the model it replaced.",
     tagline: "A scam detector small enough for a phone",
     description:
       "Built at UST Global: synthetic data generation, QLoRA fine-tuning and quantisation produced a model 98% smaller and 5% more accurate, deployed with ONNX Runtime in a React Native app.",
@@ -241,6 +262,10 @@ export const projects: Project[] = [
   },
   {
     name: "PestDetect",
+    context: "Call for Code 2023",
+    rank: "selected",
+    approach: "A mobile app that identifies stored-grain pests from a photo with a fine-tuned MobileNetV3, and advises farmers through a generative-AI chatbot.",
+    result: "About 90% test accuracy; first-place university team.",
     tagline: "Identify stored-grain pests from a photo",
     description:
       "A mobile app that classifies pests with a fine-tuned MobileNetV3 (about 90% test accuracy) and advises farmers through a generative-AI chatbot. First-place university team, Call for Code Global Challenge 2023.",
@@ -249,6 +274,10 @@ export const projects: Project[] = [
   },
   {
     name: "EaseFlow",
+    context: "Technical lead, 11-person team",
+    rank: "more",
+    approach: "AI content moderation, a chatbot and recommendations on a Node.js, Express and Socket.IO backend deployed to Azure.",
+    result: "Delivered ahead of schedule with a top grade.",
     tagline: "A collaborative web app with AI built in",
     description:
       "Technical lead of an 11-person team: AI content moderation, a chatbot and recommendations on a Node.js, Express and Socket.IO backend deployed to Azure. Delivered ahead of schedule with a top grade.",
@@ -257,6 +286,10 @@ export const projects: Project[] = [
   },
   {
     name: "Local RAG Chat",
+    context: "Build with AI workshop",
+    rank: "more",
+    approach: "Bare-metal retrieval-augmented generation, then Hypothetical Document Embeddings and an interactive UI, all running locally.",
+    result: "Built live in front of nearly 50 attendees.",
     tagline: "A fully local RAG app, built live",
     description:
       "The application from my Build with AI workshop: bare-metal retrieval-augmented generation, then Hypothetical Document Embeddings and an interactive UI — all running locally.",

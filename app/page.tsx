@@ -4,7 +4,7 @@ import TopNav from "@/components/TopNav";
 import Stage from "@/components/Stage";
 import ThemeToggle from "@/components/ThemeToggle";
 import ProjectsHud from "@/components/ProjectsHud";
-import { contactLinks, education, projects, publications, site, speaking, toolbox } from "@/content";
+import { contactLinks, education, projects, publications, site, speaking, toolbox, type Project } from "@/content";
 
 /** Words wrapped in masks so headings can rise into place. */
 function Split({ children }: { children: string }) {
@@ -21,12 +21,45 @@ function Split({ children }: { children: string }) {
   );
 }
 
-function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
+function Eyebrow({ n, children }: { n?: string; children: React.ReactNode }) {
   return (
     <p className="eyebrow" data-reveal>
-      <span className="eyebrow__n">{n}</span>
+      {n && <span className="eyebrow__n">{n}</span>}
       {children}
     </p>
+  );
+}
+
+function CaseCard({ p, featured }: { p: Project; featured?: boolean }) {
+  return (
+    <article className={`case card${featured ? " case--featured" : " card--quiet"}`}>
+      <p className="case__context">{featured ? `Featured · ${p.context}` : p.context}</p>
+      <h3 className="case__name">{p.name}</h3>
+      {featured && <p className="case__tagline">{p.tagline}</p>}
+      <dl className="case__story">
+        {p.problem ? (
+          <div>
+            <dt>Problem</dt>
+            <dd>{p.problem}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>Approach</dt>
+          <dd>{p.approach}</dd>
+        </div>
+        <div className="case__result">
+          <dt>Result</dt>
+          <dd>{p.result}</dd>
+        </div>
+      </dl>
+      <ul className="chips" aria-label="Tools">
+        {p.tags.map((t) => (
+          <li key={t} className="chip">
+            {t}
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
 
@@ -88,7 +121,7 @@ export default function Home() {
               {site.intro}
             </p>
             <div className="hero__cta hero__in" style={{ "--d": "0.85s" } as React.CSSProperties}>
-              <a className="btn btn--primary" href="#projects">
+              <a className="btn btn--primary" href="#work">
                 See selected work
               </a>
               {site.links.email ? (
@@ -110,7 +143,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <a className="scroll-cue hero__in" href="#projects" style={{ "--d": "1.2s" } as React.CSSProperties}>
+          <a className="scroll-cue hero__in" href="#work" style={{ "--d": "1.2s" } as React.CSSProperties}>
             <span>scroll</span>
             <svg viewBox="0 0 16 40" aria-hidden="true">
               <path d="M8 2v34M2 30l6 7 6-7" />
@@ -118,9 +151,63 @@ export default function Home() {
           </a>
         </section>
 
+        {/* ── work ─────────────────────────────────────────────────────── */}
+        <section id="work" data-label="Work" className="section work" data-station>
+          <div className="work__inner">
+            <header className="work__head">
+              <div>
+                <Eyebrow n="02">Selected work</Eyebrow>
+                <h2 className="title" data-split>
+                  <Split>Things I&rsquo;ve</Split>
+                  <span className="w">
+                    <span>
+                      <em>built,</em>
+                    </span>
+                  </span>{" "}
+                  <Split>and what they did.</Split>
+                </h2>
+              </div>
+              <a className="btn" href="#projects">
+                Explore them as a universe
+                <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-20 12 12)" />
+                </svg>
+              </a>
+            </header>
+            <div data-reveal>
+              {projects
+                .filter((p) => p.rank === "featured")
+                .map((p) => (
+                  <CaseCard key={p.name} p={p} featured />
+                ))}
+            </div>
+            <div className="cases" data-stagger>
+              {projects
+                .filter((p) => p.rank === "selected")
+                .map((p) => (
+                  <CaseCard key={p.name} p={p} />
+                ))}
+            </div>
+            <div className="also" data-reveal>
+              <p className="also__k">Also built</p>
+              <ul>
+                {projects
+                  .filter((p) => p.rank === "more")
+                  .map((p) => (
+                    <li key={p.name}>
+                      <a href={p.github}>{p.name}</a> — {p.tagline.charAt(0).toLowerCase() + p.tagline.slice(1)}.{" "}
+                      {p.result}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* ── projects ────────────────────────────────────────────────── */}
         <section
-          id="projects" data-label="Work"
+          id="projects" data-label="Universe"
           className="section projects"
           data-station
           data-focus="-1"
@@ -128,7 +215,7 @@ export default function Home() {
         >
           <div className="projects__sticky">
             <div className="projects__intro">
-              <Eyebrow n="02">Projects</Eyebrow>
+              <Eyebrow>The same projects, as worlds</Eyebrow>
               <h2 className="title" data-split>
                 <Split>A small universe of things I&rsquo;ve</Split>
                 <span className="w">
@@ -138,8 +225,8 @@ export default function Home() {
                 </span>
               </h2>
               <p className="lede" data-reveal>
-                Scroll to travel from world to world, or use the controls below to step, see them all at once, or skip
-                ahead.
+                Scroll to fly from world to world, or use the controls below to step, see them all at once, or skip
+                ahead to Experience.
               </p>
             </div>
             <div className="projects__all">
