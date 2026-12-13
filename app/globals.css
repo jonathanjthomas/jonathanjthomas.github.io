@@ -14,13 +14,6 @@
   --ink-2: rgba(27, 34, 56, 0.84);
   --ink-3: rgba(27, 34, 56, 0.64);
   --rule: #cfc7b6;
-  /* the frontispiece portrait */
-  --pt-line: #1b2238;
-  --pt-skin: #dfb593;
-  --pt-shade: #7a4b31;
-  --pt-hair: #23273a;
-  --pt-shirt: #2c3b63;
-  --pt-shirt-line: #1b2238;
   /* oxblood, ink blue */
   --accent: #a33a22;
   --accent-2: #2f5d86;
@@ -58,12 +51,6 @@
   --ink-2: rgba(236, 230, 216, 0.86);
   --ink-3: rgba(236, 230, 216, 0.66);
   --rule: #3a4258;
-  --pt-line: #ece6d8;
-  --pt-skin: #8a6550;
-  --pt-shade: #24170f;
-  --pt-hair: #0b0e18;
-  --pt-shirt: #24345c;
-  --pt-shirt-line: #ece6d8;
   --accent: #e2876a;
   --accent-2: #8fb6d6;
   --on-accent: #0e1220;
@@ -1616,11 +1603,11 @@ main {
 .hero .lede {
   max-width: 34rem;
 }
-/* ── the frontispiece: an ink portrait on a plate ─────────────────────── */
+/* ── the printer's mark: initials, then one line through the work ─────── */
 .hero {
   gap: clamp(2rem, 5vw, 5rem);
 }
-.portrait {
+.plate {
   margin: 0 0 0 auto;
   width: min(100%, 27rem, 36vw);
   display: flex;
@@ -1628,7 +1615,7 @@ main {
   gap: 0.8rem;
   outline: none;
 }
-.portrait__frame {
+.plate__frame {
   position: relative;
   aspect-ratio: 5 / 6;
   overflow: hidden;
@@ -1636,30 +1623,28 @@ main {
   border: 1px solid var(--rule);
   box-shadow: var(--stack);
 }
-.portrait__frame::before {
+.plate__frame::before {
   content: "";
   position: absolute;
   inset: 0.7rem;
   border: 1px solid var(--rule);
   pointer-events: none;
-  z-index: 1;
 }
-.portrait:focus-visible .portrait__frame {
+.plate:focus-visible .plate__frame {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
 }
-.portrait__svg {
+.plate__svg {
   position: absolute;
-  z-index: 2;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.portrait__caption {
+.plate__caption {
   font-size: 0.92rem;
   color: var(--ink-2);
 }
-.portrait__fig {
+.plate__fig {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1667,266 +1652,176 @@ main {
   color: var(--ink);
   margin-right: 0.3rem;
 }
-/* line and wash: an engraving, so the weight is in the line and the hatching */
-.pt-line,
-.pt-shirtline,
-.pt-frame,
-.pt-strand,
-.pt-lanyard,
-.pt-glint,
-.pt-ring {
+
+/* the initials: outlined first, then filled with ink */
+.ik-letters {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 118px;
+  letter-spacing: -0.02em;
+  fill: var(--ink);
+  fill-opacity: 0;
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: ik-letters 2s var(--ease) 0.2s forwards;
+}
+@keyframes ik-letters {
+  70% {
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+/* the pen line */
+.ik-line,
+.ik-trace {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.pt-line {
-  stroke: var(--pt-line);
-  stroke-width: 1.9;
-}
-.pt-contour {
-  stroke-width: 2.4;
-}
-.pt-lid {
-  stroke-width: 2.6;
-}
-.pt-thin {
-  stroke-width: 1.3;
-}
-.pt-hair-fine {
-  stroke-width: 0.9;
-}
-.pt-faint {
-  opacity: 0.5;
-}
-.pt-skin {
-  fill: var(--pt-skin);
-}
-.pt-hair {
-  fill: var(--pt-hair);
-}
-.pt-strand {
-  stroke: var(--paper);
-  stroke-width: 1.1;
-  opacity: 0.42;
-}
-.pt-strand--soft {
-  opacity: 0.22;
-}
-.pt-brow {
-  fill: var(--pt-hair);
-}
-.pt-iris {
-  fill: var(--pt-line);
-}
-.pt-catch {
-  fill: var(--paper-hi);
-}
-.pt-shirt {
-  fill: var(--pt-shirt);
-}
-.pt-shirtline {
-  stroke: var(--pt-shirt-line);
-  stroke-width: 1.9;
-}
-.pt-shirtline.pt-thin {
-  stroke-width: 1.1;
-  opacity: 0.5;
-}
-.pt-button {
-  fill: var(--paper);
-  fill-opacity: 0.6;
-}
-.pt-lanyard {
-  stroke: var(--accent);
-  stroke-width: 3.6;
-}
-.pt-groundline {
-  stroke: var(--rule);
-  stroke-width: 1;
-}
-.pt-ring {
-  stroke: var(--rule);
-  stroke-width: 1;
-}
-.pt-shadeline {
-  stroke: var(--pt-shade);
-  stroke-width: 0.9;
-  stroke-opacity: 0.75;
-}
-.pt-clothline {
-  stroke: var(--pt-shirt-line);
-  stroke-width: 0.8;
-  stroke-opacity: 0.35;
-}
-.pt-lens {
-  fill: var(--paper-hi);
-  fill-opacity: 0.16;
-}
-.pt-frame {
-  stroke: var(--pt-line);
+.ik-line {
+  stroke: var(--ink);
   stroke-width: 1.8;
-  stroke-opacity: 0.8;
 }
-.pt-frame--top {
-  stroke-width: 3.2;
-  stroke-opacity: 0.9;
+.ik-thin {
+  stroke-width: 1;
+  opacity: 0.45;
 }
-.pt-glint {
-  stroke: var(--paper-hi);
-  stroke-width: 3;
+.ik-node {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.ik-node--hot {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.ik-node--end {
+  fill: var(--ink);
+  stroke: none;
+}
+.ik-hit {
+  fill: transparent;
+}
+.ik-label {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--accent);
   opacity: 0;
-}
-.pt-teeth {
-  fill: var(--paper-hi);
-}
-.pt-mouth--smile {
-  opacity: 0;
+  transition: opacity 0.4s var(--ease);
 }
 
-/* frame 1: the drawing draws itself, then the washes settle under it */
-.pt-draw {
+/* frame 1: drawn in order; each piece starts where the last one stopped */
+.ik-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: pt-draw 1.1s var(--ease) forwards;
-  animation-delay: calc(0.3s + var(--o, 0) * 1s);
+  animation: ik-draw calc(var(--d) * 1s) ease-in-out forwards;
+  animation-delay: calc(var(--o) * 1s);
 }
-.pt-fill {
+.ik-draw--even {
+  animation-timing-function: linear;
+}
+.ik-draw--fall {
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.ik-fade {
   opacity: 0;
-  animation: pt-wash 1.2s var(--ease) 1.2s forwards;
+  animation: ik-fade 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--o) * 1s);
 }
-.pt-pop {
+.ik-pop {
   transform-box: fill-box;
   transform-origin: center;
   transform: scale(0);
-  animation: pt-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  animation-delay: calc(0.3s + var(--o, 0) * 1s);
+  animation: ik-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(var(--o) * 1s);
 }
-@keyframes pt-draw {
+@keyframes ik-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
-@keyframes pt-wash {
+@keyframes ik-fade {
   to {
-    opacity: 1;
+    opacity: 0.45;
   }
 }
-@keyframes pt-pop {
+@keyframes ik-pop {
   to {
     transform: scale(1);
   }
 }
 
-/* frame 2: idle — a slow breath, a slight tilt */
-.pt-body {
-  transform-origin: 200px 480px;
-  animation: pt-breathe 6s ease-in-out 3s infinite;
-}
-.pt-head {
-  transform-origin: 200px 319px;
-  animation: pt-tilt 11s ease-in-out 3s infinite;
-}
-@keyframes pt-breathe {
-  50% {
-    transform: scaleY(1.008);
-  }
-}
-@keyframes pt-tilt {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  35% {
-    transform: rotate(-1.6deg);
-  }
-  70% {
-    transform: rotate(1deg);
-  }
-}
-
-/* frame 3: a blink, a glance toward the text, a glint on the glasses */
-.pt-eyes {
-  transform-origin: 200px 229px;
-  animation: pt-blink 5.2s ease-in-out 3.4s infinite;
-}
-.pt-irises {
-  animation: pt-glance 13s ease-in-out 4s infinite;
-}
-.pt-glint {
-  animation: pt-glint 9s ease-in-out 5s infinite;
-}
-@keyframes pt-blink {
-  0%,
-  44%,
-  50%,
-  100% {
-    transform: scaleY(1);
-  }
-  47% {
-    transform: scaleY(0.08);
-  }
-}
-@keyframes pt-glance {
-  0%,
-  30%,
-  62%,
-  100% {
-    transform: translateX(0);
-  }
-  36%,
-  56% {
-    transform: translate(-4px, 0.5px);
-  }
-}
-@keyframes pt-glint {
-  0%,
-  86%,
-  100% {
-    opacity: 0;
-    transform: translateX(-10px);
-  }
-  91% {
-    opacity: 0.8;
-  }
-  96% {
-    opacity: 0;
-    transform: translateX(14px);
-  }
-}
-
-/* frame 4: hover or focus — brows lift, the smile widens */
-.pt-brows,
-.pt-mouth {
-  transition: transform 0.5s var(--ease), opacity 0.4s var(--ease);
-}
-.portrait:hover .pt-brows,
-.portrait:focus-visible .pt-brows {
-  transform: translateY(-4px);
-}
-.portrait:hover .pt-mouth--rest,
-.portrait:focus-visible .pt-mouth--rest {
+/* frame 2: idle — a short oxblood glint runs along one piece at a time */
+.ik-trace {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-dasharray: 0.08 1.2;
+  stroke-dashoffset: 0.08;
   opacity: 0;
+  animation: ik-trace 14s linear infinite;
+  animation-delay: calc(7.5s + var(--o) * 3.5s);
 }
-.portrait:hover .pt-mouth--smile,
-.portrait:focus-visible .pt-mouth--smile {
+@keyframes ik-trace {
+  0% {
+    stroke-dashoffset: 0.08;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  20% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  22%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+/* frame 3: hover a piece, or focus the plate — it re-inks and names itself */
+.ik-piece:hover .ik-trace {
+  animation: ik-run 1.6s var(--ease) infinite;
+}
+@keyframes ik-run {
+  from {
+    stroke-dashoffset: 0.08;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+}
+.ik-piece:hover .ik-label,
+.plate:focus-visible .ik-label {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pt-draw,
-  .pt-fill,
-  .pt-pop {
+  .ik-letters,
+  .ik-draw,
+  .ik-fade,
+  .ik-pop {
     animation: none;
     stroke-dashoffset: 0;
-    opacity: 1;
+    fill-opacity: 1;
     transform: none;
   }
-  .pt-body,
-  .pt-head,
-  .pt-eyes,
-  .pt-irises,
-  .pt-glint {
-    animation: none;
+  .ik-fade {
+    opacity: 0.45;
+  }
+  .ik-trace {
+    display: none;
   }
 }
 
@@ -2102,13 +1997,13 @@ main {
 /* every world is a clickable pin */
 
 @media (max-aspect-ratio: 1/1), (max-width: 760px) {
-  /* the portrait sits above the text, a little smaller */
+  /* the plate sits above the text, a little smaller */
   .hero {
     flex-direction: column;
     align-items: stretch;
     padding-top: 6.5rem;
   }
-  .portrait {
+  .plate {
     order: -1;
     margin: 0 auto;
     width: min(100%, 17rem);

@@ -16,7 +16,7 @@ export const site = {
     "Graduate Machine Learning Engineer at Bayut & dubizzle. I also research how language models can retrieve evidence and verify claims.",
   /** Three facts a visitor should see before scrolling. */
   /** Caption under the hero portrait (an illustration, not a photo). */
-  portraitCaption: "The author, mid-thought, with a graph in the margin.",
+  markCaption: "One line, from the initials through models, Dubai and training.",
   proof: [
     { k: "AAAI & PRICAI", v: "Two papers on KG-RAG fact-checking" },
     { k: "Watt Club Medal", v: "Heriot-Watt, 2025 · First Class Honours" },
