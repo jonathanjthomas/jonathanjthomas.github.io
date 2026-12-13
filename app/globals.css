@@ -185,6 +185,14 @@ main {
 .sheet--contact {
   width: min(100%, 60rem);
 }
+@media (max-width: 600px) {
+  .section:has(> .sheet) {
+    padding-inline: 0.75rem;
+  }
+  .sheet {
+    padding: 2.2rem 1.25rem 2.6rem;
+  }
+}
 /* Experience: roles on the left, education and honours beside them */
 .cv {
   display: grid;
@@ -1423,8 +1431,12 @@ main {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
   }
-  .carousel__dot {
-    width: 2.2rem;
+  /* the counter, arrows and swipe are enough on a phone */
+  .carousel__dots {
+    display: none;
+  }
+  .carousel__controls {
+    justify-content: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {
