@@ -230,9 +230,13 @@ export type Project = {
   result: string;
   /** PLACEHOLDER — these all point at the GitHub profile; swap in each repository */
   github: string;
+  /** The 3D figure drawn on the project's plate in the carousel. */
+  figure: "phone" | "graph" | "grain" | "chat" | "laptop";
+  /** Figure caption, read after "Fig. 2.n". */
+  caption: string;
 };
 
-/** Each project becomes a world in the 3D universe (six shapes, then they repeat). */
+/** Selected work, shown as a carousel: featured first, then selected, then the rest. */
 export const projects: Project[] = [
   {
     name: "KG-RAG Fact-Checker",
@@ -245,6 +249,8 @@ export const projects: Project[] = [
       "My dissertation and the basis of both papers: evidence retrieval over knowledge graphs, with Transformer NER and a distilled Llama 3.2 1B replacing large LLMs to make graph construction cheap.",
     tags: ["KG-RAG", "PyTorch", "LLMs", "BM25"],
     github: "https://github.com/jonathanjthomas",
+    figure: "graph",
+    caption: "A claim at the centre of its evidence graph.",
   },
   {
     name: "On-Device Scam Detection",
@@ -258,6 +264,8 @@ export const projects: Project[] = [
       "Built at UST Global: synthetic data generation, QLoRA fine-tuning and quantisation produced a model 98% smaller and 5% more accurate, deployed with ONNX Runtime in a React Native app.",
     tags: ["QLoRA", "ONNX", "Transformers", "React Native"],
     github: "https://github.com/jonathanjthomas",
+    figure: "phone",
+    caption: "A phone that screens messages on the device.",
   },
   {
     name: "PestDetect",
@@ -270,6 +278,8 @@ export const projects: Project[] = [
       "A mobile app that classifies pests with a fine-tuned MobileNetV3 (about 90% test accuracy) and advises farmers through a generative-AI chatbot. First-place university team, Call for Code Global Challenge 2023.",
     tags: ["TensorFlow", "IBM Cloud", "Expo", "Computer vision"],
     github: "https://github.com/jonathanjthomas",
+    figure: "grain",
+    caption: "Grain, and the pest the model finds in it.",
   },
   {
     name: "EaseFlow",
@@ -282,6 +292,8 @@ export const projects: Project[] = [
       "Technical lead of an 11-person team: AI content moderation, a chatbot and recommendations on a Node.js, Express and Socket.IO backend deployed to Azure. Delivered ahead of schedule with a top grade.",
     tags: ["Node.js", "Socket.IO", "Azure", "Team lead"],
     github: "https://github.com/jonathanjthomas",
+    figure: "chat",
+    caption: "Conversations, moderated as they happen.",
   },
   {
     name: "Local RAG Chat",
@@ -294,6 +306,8 @@ export const projects: Project[] = [
       "The application from my Build with AI workshop: bare-metal retrieval-augmented generation, then Hypothetical Document Embeddings and an interactive UI — all running locally.",
     tags: ["LangChain", "Chroma", "Ollama", "Streamlit"],
     github: "https://github.com/jonathanjthomas",
+    figure: "laptop",
+    caption: "Documents in, answers out; nothing leaves the laptop.",
   },
 ];
 

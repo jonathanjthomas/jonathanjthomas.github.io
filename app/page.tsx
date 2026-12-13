@@ -1,5 +1,6 @@
 import Motion from "@/components/Motion";
 import Pathway from "@/components/Pathway";
+import ProjectCarousel from "@/components/ProjectCarousel";
 import TopNav from "@/components/TopNav";
 import Stage from "@/components/Stage";
 import { contactLinks, education, projects, publications, site, speaking, toolbox, type Project } from "@/content";
@@ -28,44 +29,14 @@ function Eyebrow({ n, children }: { n?: string; children: React.ReactNode }) {
   );
 }
 
-function CaseCard({ p, featured }: { p: Project; featured?: boolean }) {
-  return (
-    <article className={`case card${featured ? " case--featured" : " card--quiet"}`}>
-      <p className="case__context">{featured ? `Featured · ${p.context}` : p.context}</p>
-      <h3 className="case__name">{p.name}</h3>
-      {featured && <p className="case__tagline">{p.tagline}</p>}
-      <dl className="case__story">
-        {p.problem ? (
-          <div>
-            <dt>Problem</dt>
-            <dd>{p.problem}</dd>
-          </div>
-        ) : null}
-        <div>
-          <dt>Approach</dt>
-          <dd>{p.approach}</dd>
-        </div>
-        <div className="case__result">
-          <dt>Result</dt>
-          <dd>{p.result}</dd>
-        </div>
-      </dl>
-      <ul className="chips" aria-label="Tools">
-        {p.tags.map((t) => (
-          <li key={t} className="chip">
-            {t}
-          </li>
-        ))}
-      </ul>
-    </article>
-  );
-}
-
 const Arrow = () => (
   <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M5 19 19 5M8 5h11v11" />
   </svg>
 );
+
+const RANK = { featured: 0, selected: 1, more: 2 } as const;
+const ordered = [...projects].sort((a, b) => RANK[a.rank] - RANK[b.rank]);
 
 export default function Home() {
   return (
@@ -142,47 +113,19 @@ export default function Home() {
 
         {/* ── work ─────────────────────────────────────────────────────── */}
         <section id="work" data-label="Work" className="section work" data-station>
-          <div className="work__inner">
-            <header className="work__head">
-              <div>
-                <Eyebrow n="02">Selected work</Eyebrow>
-                <h2 className="title" data-split>
-                  <Split>Things I&rsquo;ve</Split>
-                  <span className="w">
-                    <span>
-                      <em>built,</em>
-                    </span>
-                  </span>{" "}
-                  <Split>and what they did.</Split>
-                </h2>
-              </div>
-            </header>
+          <div className="sheet sheet--work">
+            <Eyebrow n="02">Selected work</Eyebrow>
+            <h2 className="title" data-split>
+              <Split>Things I&rsquo;ve</Split>
+              <span className="w">
+                <span>
+                  <em>built,</em>
+                </span>
+              </span>{" "}
+              <Split>and what they did.</Split>
+            </h2>
             <div data-reveal>
-              {projects
-                .filter((p) => p.rank === "featured")
-                .map((p) => (
-                  <CaseCard key={p.name} p={p} featured />
-                ))}
-            </div>
-            <div className="cases" data-stagger>
-              {projects
-                .filter((p) => p.rank === "selected")
-                .map((p) => (
-                  <CaseCard key={p.name} p={p} />
-                ))}
-            </div>
-            <div className="also" data-reveal>
-              <p className="also__k">Also built</p>
-              <ul>
-                {projects
-                  .filter((p) => p.rank === "more")
-                  .map((p) => (
-                    <li key={p.name}>
-                      <a href={p.github}>{p.name}</a> — {p.tagline.charAt(0).toLowerCase() + p.tagline.slice(1)}.{" "}
-                      {p.result}
-                    </li>
-                  ))}
-              </ul>
+              <ProjectCarousel projects={ordered} />
             </div>
           </div>
         </section>
