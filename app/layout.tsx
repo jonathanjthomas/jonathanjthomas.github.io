@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Fraunces, Instrument_Sans, Newsreader } from "next/font/google";
+import { Caveat, Fraunces, Instrument_Sans } from "next/font/google";
 import { site } from "@/content";
 import "./globals.css";
 
@@ -15,14 +15,6 @@ const body = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
-});
-
-const paper = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-paper",
-  display: "swap",
-  preload: false,
 });
 
 const hand = Caveat({
@@ -58,7 +50,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${paper.variable} ${hand.variable}`}
+      className={`${display.variable} ${body.variable} ${hand.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

@@ -242,7 +242,7 @@ export default function Home() {
             </h2>
             <ul className="kit" data-stagger>
               {toolbox.map((g) => (
-                <li key={g.group} className="kit__group card">
+                <li key={g.group} className="kit__group card card--quiet">
                   <h3>{g.group}</h3>
                   <p className="kit__note">{g.note}</p>
                   <ul className="chips">

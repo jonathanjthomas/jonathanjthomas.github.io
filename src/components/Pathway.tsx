@@ -56,7 +56,7 @@ function Stop({ role }: { role: Role }) {
   return (
     <li className={`stop${open ? " is-open" : ""}${role.current ? " stop--now" : ""}`}>
       <span className="stop__dot" aria-hidden="true" />
-      <div className="stop__card card">
+      <div className={`stop__card card${role.current ? "" : " card--quiet"}`}>
         <button
           type="button"
           className="stop__head"
