@@ -8,9 +8,9 @@
  * See docs/DESIGN_SYSTEM.md §6 for how to add a station.
  */
 import * as THREE from "three";
-import { createDesk, createHalo, createMessenger, createNotebook, createToolbox } from "./scenes";
+import { createHalo, createMessenger, createToolbox } from "./scenes";
 import { applyTheme, G, PALETTE, type ThemeName } from "./style";
-import { createCampus, createCareer, createPapers, createUniverse, type World } from "./worlds";
+import { createCareer, createPapers, createUniverse, type World } from "./worlds";
 
 export type ScrollState = {
   /** index of the section being held */
@@ -40,12 +40,9 @@ const smoother = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
  */
 const FRAMING: Record<string, { look: [number, number, number]; cam: [number, number, number]; lens: [number, number]; mobileFar?: number }> = {
   hello: { look: [0, 0, 0], cam: [0, 0, 14.5], lens: [0, 0.46], mobileFar: 2.5 },
-  about: { look: [0, 0.4, 0], cam: [0, 3.4, 14], lens: [-0.5, 0.5] },
   experience: { look: [0, 2.9, 0], cam: [0, 2.4, 16.5], lens: [0.5, 0.52] },
-  education: { look: [0, 1.9, 0], cam: [-1.5, 3.4, 16], lens: [-0.5, 0.55], mobileFar: 1.25 },
   toolbox: { look: [0, -1.0, 0], cam: [0, 0.6, 16], lens: [0.5, 0.5] },
-  publications: { look: [0, 0, 0], cam: [0, 0, 14], lens: [0, 0] },
-  speaking: { look: [0, 1.0, 0], cam: [0, 2.6, 14], lens: [0.5, 0.5] },
+  research: { look: [0, 0, 0], cam: [0, 0, 14], lens: [0, 0] },
   contact: { look: [0, 0, 0], cam: [0, 0.5, 12.5], lens: [0.5, 0.46] },
 };
 
@@ -69,12 +66,9 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions) {
   const universe = createUniverse(opts.projectCount);
   const makers: Record<string, () => World> = {
     hello: createHalo,
-    about: createDesk,
     experience: createCareer,
-    education: createCampus,
+    research: createPapers,
     toolbox: createToolbox,
-    publications: createPapers,
-    speaking: createNotebook,
     contact: createMessenger,
   };
 
@@ -186,7 +180,7 @@ export function createEngine(canvas: HTMLCanvasElement, opts: EngineOptions) {
       if (k < n) out.pos.y += Math.sin(e * Math.PI) * 1.2;
       return;
     }
-    const fr = FRAMING[ids[i]] ?? FRAMING.publications;
+    const fr = FRAMING[ids[i]] ?? FRAMING.research;
     const mf = mobile ? far * (fr.mobileFar ?? 1) : far;
     out.tgt.copy(centers[i]).add(tmp.set(...fr.look));
     out.pos.set(fr.cam[0], fr.cam[1], fr.cam[2] * mf).add(out.tgt);

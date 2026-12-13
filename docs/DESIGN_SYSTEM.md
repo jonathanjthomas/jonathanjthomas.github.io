@@ -85,14 +85,14 @@ Three.js for the scene, GSAP + ScrollTrigger for DOM motion, plain CSS.
 | `app/globals.css` | Tokens and every style. One file, sectioned by banner comments. |
 | `src/components/Stage.tsx` | The canvas and the frame loop. Scroll → `{i, f, u}` → engine. Pins project cards to planets. |
 | `src/components/Motion.tsx` | All GSAP scroll animation, driven by `data-*` attributes. |
-| `src/components/SideNav.tsx` | Slide-out section nav (pointer near the left edge). |
+| `src/components/TopNav.tsx` | Labelled top bar: name, chapters (current one underlined), a Menu button on narrow screens. |
 | `src/components/ThemeToggle.tsx` | Theme switch with a circular view-transition. |
 | `src/components/Pathway.tsx` | Expanding career stops. |
 | `src/components/ProjectsHud.tsx` | Prev / next / see all / skip for the projects journey. |
 | `src/three/style.ts` | **The sketch shaders and material helpers.** |
 | `src/three/engine.ts` | Renderer, station layout, camera choreography. |
-| `src/three/worlds.ts` | Big set pieces: city, campus, papers, project universe. |
-| `src/three/scenes.ts` | Small set pieces: opening halo, desk, toolbox, notebook, messenger. |
+| `src/three/worlds.ts` | Big set pieces: city, papers, project universe. |
+| `src/three/scenes.ts` | Small set pieces: opening halo, toolbox, messenger. |
 
 ## 4. Tokens
 
@@ -159,10 +159,15 @@ Motion should feel **slow, soft and continuous** — never snappy, never bouncy.
 
 ### 4.5 Space
 
+The page has six chapters: Hello, Work (projects), Experience (roles, then
+education and honours), Research (papers, then talks), Toolbox, Contact. Fold
+new material into one of these before adding a seventh.
+
+
 The page was once described as "too cluttered". Keep it airy.
 
 - Sections: `padding-block: clamp(7rem, 18vh, 12rem)`, and `--gap-section`
-  (45svh; 28svh on phones) of **empty page** after each one. During that gap
+  (18svh; 12svh on phones) of **empty page** after each one. During that gap
   only the camera moves — it is what makes the transitions feel unhurried.
 - Inside a section, go up in steps: eyebrow → heading 1.8rem, heading → body
   2.2rem, body → first component 3–4rem, between sibling cards 2.6–2.8rem.
@@ -428,7 +433,7 @@ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
 - Desktop: `lens[0]` is `+0.5` (subject centred in the right half), `-0.5`
   (left half), or `0` for a centred composition where the subject is built
-  around the text (the opening halo) or sits behind a solid page (publications). **Alternate sides from one section to the next**, and put the
+  around the text (the opening halo) or sits behind a solid page (research). **Alternate sides from one section to the next**, and put the
   text column on the opposite side (`.col--left` / `.col--right`).
 - Portrait screens: x shift is 0 and `lens[1]` (~`0.5`) lifts the subject into
   the top half; the CSS gives sections `padding-top: 50svh` so text starts
@@ -445,7 +450,7 @@ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
    the lens side opposite to the previous section.
 5. Check both themes, a wide window, a 4:3 window and a phone.
 
-That's all: layout, visibility, transitions and the side nav follow from the
+That's all: layout, visibility, transitions and the top nav follow from the
 `sections` order.
 
 ---
@@ -571,7 +576,7 @@ All in `app/globals.css`. Compose these before inventing new ones.
 | `.arrow` | ↗ icon for outbound links | `<Arrow />` helper. |
 | `.now` | Sticky note with a pin | For a short, dated list. |
 | `.facts` | Two-column definition list | Label in handwriting, value bold. |
-| `.posts` > `.post` | Ruled list of links with a hatched hover wipe | Used for Speaking; same pattern as `.links` in the footer. |
+| `.posts` > `.post` | Ruled list of links with a hatched hover wipe | Used for talks at the back of the research journal; same pattern as `.links` in the footer. |
 | `.award` + `.award__tip` | Badge with a hover/focus tooltip | Tooltip is CSS-only; the item is focusable. |
 | `.journal`, `.ref`, `.thumb` | The academic page, a reference, a CSS-drawn paper thumbnail | Uses `--font-paper`. |
 | `.phud`, `.phud__btn` | Projects journey controls | |
