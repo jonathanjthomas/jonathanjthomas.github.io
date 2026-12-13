@@ -617,6 +617,16 @@ seconds, then settle into slow idle motion. Never loop the intro.
 
 ## 11. The projects journey
 
+Projects are told twice. **`#work` comes first**: case cards on plain paper
+(no set piece), built from `projects` in `content.ts`: one `rank: "featured"`
+project as a tier 1 card with Approach and Result side by side (plus Problem
+when filled in), the `"selected"` ones as tier 2 cards, and the `"more"` ones
+as a written line. Every project needs `context`, `approach` and `result`;
+`result` is the line a skimming reader should remember, so give it a number
+where there is one. **Then the universe** below is the optional flyover: about
+30svh of scroll per world, with Skip always available. The top nav lists it
+under Work.
+
 `#projects` is a tall section with a `position: sticky` viewport. Its scroll
 progress `u` drives the camera through `n + 2` stops (`projectStop` in
 `engine.ts`):
