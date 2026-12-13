@@ -15,8 +15,8 @@ exactly how to add to it without breaking it.
 7. [Modelling set pieces](#7-modelling-set-pieces)
 8. [GSAP and DOM motion](#8-gsap-and-dom-motion)
 9. [DOM components](#9-dom-components)
-10. [The opening halo](#10-the-opening-halo)
-11. [The projects journey](#11-the-projects-journey)
+10. [The opening folio](#10-the-opening-folio)
+11. [The projects carousel](#11-the-projects-carousel)
 12. [Responsive, accessibility, performance](#12-responsive-accessibility-performance)
 13. [Recipes](#13-recipes)
 14. [Review checklist](#14-review-checklist)
@@ -25,19 +25,21 @@ exactly how to add to it without breaking it.
 
 ## 1. The idea
 
-The whole site is **one sketchbook**. Everything on it — text blocks, buttons,
-3D objects — should look like it was drawn by the same hand with
-the same three pencils: a dark one, a red one, a blue one.
+The whole site is **one journal**. Every chapter is a sheet of warm-white
+paper laid on a stone desk, set like the research page: hairline and double
+rules, small-caps running heads, serif headings, numbered figures. The 3D
+pieces are engravings in the same ink: fine contours, light hatching, flat
+washes.
 
-- **Light theme**: dark-blue ink on sepia paper.
-- **Dark theme**: the *same drawings* as chalk on navy paper. Nothing else
-  changes. Dark is a palette swap, not a second design.
+- **Light theme**: navy ink and oxblood on warm white, on a stone desk.
+- **Dark theme**: the *same pages* at night, pale ink on deep navy. Nothing
+  else changes. Dark is a palette swap, not a second design.
 
-The reader scrolls down a page; behind the page a camera flies through a single
-3D world, stopping at one set piece per section. Text takes one half of the
-frame, the 3D subject takes the other.
+Three moments are 3D: the opening folio (§10), the pages drifting past the
+research journal, and one small figure per project in the carousel (§11).
+Everything else is typography on paper.
 
-Tone: professional, warm, a little playful. Hand-made, never messy.
+Tone: professional, quiet, exact. Printed, never fussy.
 
 ## 2. Hard rules
 
@@ -49,16 +51,17 @@ These were decided by the site's owner. Do not relitigate them.
 2. **Dark mode changes tokens only.** The only `:root[data-theme="dark"]` rule
    allowed in `app/globals.css` is the token block. If a component looks wrong
    in dark, fix the token or use an existing one — never add a dark-only rule.
-3. **Headings are serif** (`--font-display`, Fraunces). Body is sans. Labels
-   and annotations are handwriting (`--font-label`, Caveat).
-4. **Every 3D surface uses the sketch materials** in `src/three/style.ts`
+3. **Headings are serif** (`--font-display`, Fraunces). Body is sans. Labels,
+   dates and captions are small caps in the body face (`--font-label`). No
+   handwriting faces.
+4. **Every 3D surface uses the engraving materials** in `src/three/style.ts`
    (`fill`, `flat`, `hull`, `edges`, `lineMat`, `prop`). Never use
    `MeshStandardMaterial`, lights, shadows, textures or environment maps.
 5. **Text must never be hard to read.** A text block never sits on top of a
    busy part of the 3D scene; see [§6.4](#64-lens-shift-keeping-text-and-subject-apart).
 6. **Nothing may block browsing.** No scroll-jacking, no forced animations, no
-   modal that must be dismissed. Long scripted sections need skip controls
-   ([§11](#11-the-projects-journey)).
+   modal that must be dismissed. Carousels use native scroll and never take
+   over the page's own scrolling ([§11](#11-the-projects-carousel)).
 7. **Content lives in `src/content.ts`.** No copy in components.
 8. **Fast first paint.** Text and CSS render with no JavaScript. Three.js is
    loaded lazily after first paint. Don't import `three` from anything that is
@@ -66,6 +69,8 @@ These were decided by the site's owner. Do not relitigate them.
 9. **No likeness of the owner.** No photo, portrait, avatar or caricature of
    Jonathan anywhere on the site or in the repository. (A 3D avatar and a
    photo-derived sketch were both tried and removed.)
+12. **No pencil-sketch styling.** The sepia sketchbook (wobbly borders,
+   hatched shadows, tilt, Caveat) was retired in favour of the journal.
 10. **Give things room.** When in doubt, add space, not content. See §4.5.
 11. Commits are attributed to the repository owner only — no co-author trailers.
 
@@ -83,16 +88,17 @@ Three.js for the scene, GSAP + ScrollTrigger for DOM motion, plain CSS.
 | `app/layout.tsx` | Fonts, metadata, the no-flash theme script. |
 | `app/page.tsx` | Markup for every section. Server component. |
 | `app/globals.css` | Tokens and every style. One file, sectioned by banner comments. |
-| `src/components/Stage.tsx` | The canvas and the frame loop. Scroll → `{i, f, u}` → engine. Pins project cards to planets. |
+| `src/components/Stage.tsx` | The fixed canvas and frame loop. Scroll → `{i, f, u}` → engine; anchor-link page turns. |
 | `src/components/Motion.tsx` | All GSAP scroll animation, driven by `data-*` attributes. |
-| `src/components/TopNav.tsx` | Labelled top bar: name, chapters (current one underlined), a Menu button on narrow screens. |
-| `src/components/ThemeToggle.tsx` | Theme switch with a circular view-transition. |
+| `src/components/TopNav.tsx` | The running head: name, current chapter, Contents list, theme switch. Hides on scroll down. |
+| `src/components/ThemeToggle.tsx` | Theme switch with a circular view-transition (rendered inside the running head). |
 | `src/components/Pathway.tsx` | Expanding career stops. |
-| `src/components/ProjectsHud.tsx` | Prev / next / see all / skip for the projects journey. |
-| `src/three/style.ts` | **The sketch shaders and material helpers.** |
-| `src/three/engine.ts` | Renderer, station layout, camera choreography. |
-| `src/three/worlds.ts` | Big set pieces: city, papers, project universe. |
-| `src/three/scenes.ts` | Small set pieces: opening halo, toolbox, messenger. |
+| `src/components/ProjectCarousel.tsx` | Selected work: figure plate + scroll-snap slides, buttons, dots, keys. |
+| `src/three/style.ts` | **The engraving shaders and material helpers.** |
+| `src/three/engine.ts` | Renderer, station layout, camera choreography for the page backdrop. |
+| `src/three/scenes.ts` | The opening folio. |
+| `src/three/worlds.ts` | Shared washes, and the drifting research pages. |
+| `src/three/figures.ts` | The carousel's per-project figures, on their own small canvas. |
 
 ## 4. Tokens
 
@@ -102,14 +108,15 @@ All in the first block of `app/globals.css`. Use tokens, never literals.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--bg` | `#efe3c8` | `#0d1634` | Page. **Must equal `PALETTE[theme].bg` in `style.ts`** — the canvas paints the same colour. |
-| `--surface` | `#f6ecd6` | `#17224a` | Cards, buttons. |
-| `--paper`, `--paper-2`, `--paper-3`, `--paper-hi` | creams | navies | The journal page and its stacked sheets. |
-| `--ink` | `#17264d` | `#e9d9b4` | Text, borders, hard shadows. **Must equal `PALETTE[theme].ink`.** |
-| `--ink-2`, `--ink-3` | 78% / 52% ink | 80% / 55% | Secondary and tertiary text, dashed rules. |
-| `--accent` | `#c2552d` | `#e08a5e` | The red pencil: emphasis, labels, active states. |
-| `--accent-2` | `#2b6c8f` | `#7fb2cf` | The blue pencil: occasional second tint. |
-| `--on-accent` | cream | navy | Text on an accent fill. |
+| `--bg` | `#ebe6db` | `#0e1220` | The desk. **Must equal `PALETTE[theme].bg` in `style.ts`** — the canvas paints the same colour. |
+| `--paper` / `--surface` | `#fcfaf5` | `#161c2e` | Sheets, cards. |
+| `--paper-2`, `--paper-3` | tints | tints | The sheets stacked behind a sheet; hover washes. |
+| `--rule` | `#cfc7b6` | `#3a4258` | Hairlines and outlines. |
+| `--ink` | `#1b2238` | `#ece6d8` | Text, strong rules. **Must equal `PALETTE[theme].ink`.** |
+| `--ink-2`, `--ink-3` | 84% / 64% ink | 86% / 66% | Secondary and tertiary text. |
+| `--accent` | `#a33a22` | `#e2876a` | Oxblood: emphasis, labels, active states. **Must equal `PALETTE[theme].accent`.** |
+| `--accent-2` | `#2f5d86` | `#8fb6d6` | Ink blue: occasional second tint. |
+| `--stack` | | | Box-shadow for two sheets stacked behind a sheet. |
 
 For translucent ink use `color-mix(in srgb, var(--ink) 30%, transparent)`.
 
@@ -124,25 +131,22 @@ strokes show on them. Reuse these six — a seventh colour needs a good reason.
 | --- | --- | --- |
 | `--font-display` | Fraunces (variable, `SOFT` + `opsz`) | h1–h3, big numerals. Weight ≈ 480–540, `letter-spacing: -0.025em`, `line-height` ≈ 1.0–1.2. |
 | `--font-body` | Instrument Sans | Paragraphs, buttons. |
-| `--font-label` | Caveat | Eyebrows, dates, captions, small annotations. Colour `--accent`. Size ≈ 1.15–1.5rem because Caveat runs small. |
+| `--font-label` | Instrument Sans, small caps | Eyebrows, dates, captions: `0.8rem`, weight 600, `letter-spacing: 0.12em`, uppercase. Colour `--accent` or `--ink-3`. |
 
 Emphasis inside a heading is `<em>`: italic, `--accent`. One per heading.
 
 ### 4.3 Shape
 
-Nothing is a perfect rectangle.
+Printed, not drawn.
 
-- `--blob` / `--blob-2`: the two irregular border-radii. Alternate them on
-  siblings (`:nth-child(even)`).
-- Borders are `2px solid var(--ink)`.
-- Shadows are **hard and offset**, never blurred: `box-shadow: 4px 5px 0 var(--ink)`.
-  Hover lifts (`translate(-2px,-3px)`) and lengthens the shadow; active presses
-  into it.
-- Tilt is reserved for tier 1 (§4.6). Repeated siblings stay level.
-- `filter: url(#sketch)` (an SVG turbulence filter defined at the top of
-  `page.tsx`) makes a straight CSS border wobble. Apply it to a pseudo-element
-  that holds *only* the border and background — never to text.
-- Hatching in CSS: `repeating-linear-gradient(-45deg, var(--ink) 0 1.2px, transparent 1.2px 6px)`.
+- Corners are barely rounded (`2px`; `--blob` and `--radius-soft` are kept as
+  aliases for it).
+- Borders are `1px solid var(--rule)`; `1px solid var(--ink)` for the one
+  thing that leads.
+- A chapter head closes with `3px double var(--rule)`; rows are separated by
+  single hairlines.
+- Depth comes from `--stack` (sheets behind a sheet), never from blurred or
+  hatched shadows. No tilt, no turbulence filters.
 
 ### 4.4 Motion
 
@@ -183,9 +187,9 @@ tier, and **a section uses tier 1 at most once** (the 3D set piece does the rest
 
 | Tier | Look | Use it for | How |
 | --- | --- | --- | --- |
-| 1 · Sketched | Wobbly 2px ink border, hatched or hard offset shadow, optional tilt | The one thing to look at: the primary button, the current role, a featured project | `.card`, `.btn--primary` |
-| 2 · Outlined | Thin `--line-soft` wobble, `--radius-soft` corners, no shadow, no tilt | Repeated items: past roles, tool groups, secondary buttons | `.card.card--quiet`, `.btn` |
-| 3 · Written | Plain type on paper, dashed rules or `·` separators | Skills, tags, facts, dates | `.chips` (renders as a `·`-separated line) |
+| 1 · Leading | Ink-ruled sheet with `--stack` behind it; ink-filled button | The one thing to look at: the primary button, the current role | `.card`, `.btn--primary` |
+| 2 · Ruled | `--rule` hairline outline, no shadow | Repeated items: past roles, tool groups, secondary buttons | `.card.card--quiet`, `.btn` |
+| 3 · Set | Plain type, hairlines or `·` separators | Skills, tags, facts, dates | `.chips` (renders as a `·`-separated line) |
 
 Secondary text is `--ink-2` (84% ink) and body text is at least 17px, so
 nothing important reads as faint.
@@ -193,6 +197,10 @@ nothing important reads as faint.
 ---
 
 ## 5. Drawing 3D like a pencil sketch
+
+> The site is now a journal (§1), so the line has been calmed to an engraving:
+> lighter hatching, contours that barely breathe, edges with ~0.006 wobble.
+> The tools below are unchanged; keep `amp` small (≤ 0.006) on new pieces.
 
 This is the heart of the look. A sketch has four ingredients, and
 `src/three/style.ts` provides exactly one tool for each:
@@ -433,7 +441,7 @@ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
 - Desktop: `lens[0]` is `+0.5` (subject centred in the right half), `-0.5`
   (left half), or `0` for a centred composition where the subject is built
-  around the text (the opening halo) or sits behind a solid page (research). **Alternate sides from one section to the next**, and put the
+  around the text or sits behind a solid page (research). **Alternate sides from one section to the next**, and put the
   text column on the opposite side (`.col--left` / `.col--right`).
 - Portrait screens: x shift is 0 and `lens[1]` (~`0.5`) lifts the subject into
   the top half; the CSS gives sections `padding-top: 50svh` so text starts
@@ -566,104 +574,86 @@ All in `app/globals.css`. Compose these before inventing new ones.
 | Class | What it is | Notes |
 | --- | --- | --- |
 | `.section` | Full-height section | Needs `id` + `data-station`. |
-| `.col`, `.col--left`, `.col--right`, `.col--wide` | The text column | Opposite side to the 3D subject. |
-| `.eyebrow` (+ `.eyebrow__n`) | Numbered handwritten label above a heading | Use the `<Eyebrow n="03">` helper. |
+| `.sheet` (+ `--cv`, `--work`, `--contact`) | A chapter set as a journal sheet | Eyebrow over a hairline, title over a double rule. |
+| `.col`, `.col--left` | The hero's text column | Keeps to the side opposite the 3D folio. |
+| `.eyebrow` (+ `.eyebrow__n`) | Numbered small-caps label above a heading | Use the `<Eyebrow n="03">` helper. |
 | `.title`, `.title--xl` | Section heading | One `<em>` for the accent word(s). |
 | `.lede` | Intro paragraph | |
-| `.card` | Tier 1 paper panel with wobbly border + hatched shadow | Background and border are on `::before` (filtered), hatching on `::after`. Content sits above. Add `.card--quiet` for tier 2. |
-| `.btn`, `.btn--primary`, `.btn--sm` | Button / link button | `.btn` is tier 2 (outline). `.btn--primary` is tier 1: ink fill, red hard shadow, lifts on hover, presses on active. One per section. |
+| `.card` | Tier 1 sheet: ink rule + `--stack` | Background and border on `::before`. Add `.card--quiet` for tier 2. |
+| `.btn`, `.btn--primary`, `.btn--sm` | Button / link button | `.btn` is tier 2 (outline). `.btn--primary` is tier 1: ink fill that turns oxblood on hover. One per section. |
 | `.chips` > `.chip` | Tag list | Tier 3: a plain `·`-separated line of words. |
 | `.arrow` | ↗ icon for outbound links | `<Arrow />` helper. |
-| `.now` | Sticky note with a pin | For a short, dated list. |
-| `.facts` | Two-column definition list | Label in handwriting, value bold. |
-| `.posts` > `.post` | Ruled list of links with a hatched hover wipe | Used for talks at the back of the research journal; same pattern as `.links` in the footer. |
-| `.award` + `.award__tip` | Badge with a hover/focus tooltip | Tooltip is CSS-only; the item is focusable. |
-| `.journal`, `.ref`, `.thumb` | The academic page, a reference, a CSS-drawn paper thumbnail | Uses `--font-paper`. |
-| `.phud`, `.phud__btn` | Projects journey controls | |
+| `.posts` > `.post` | Ruled list of links with a paper wash on hover | Talks at the back of the research journal; same pattern as `.links` in the footer. |
+| `.journal`, `.ref`, `.thumb` | The academic page, a reference, a CSS-drawn paper thumbnail | The model for everything else. |
+| `.carousel`, `.plate`, `.slide` | The projects carousel | §11. |
+| `.runhead` | The running head | `TopNav.tsx`. |
 
-**Building a new component:** surface `var(--surface)`, border
-`2px solid var(--ink)`, radius `var(--blob)`, shadow `Npx Mpx 0 var(--ink)`,
-label text in `--font-label` + `--accent`, heading in `--font-display`. Rotate
-it a fraction of a degree. Give it a hover state that moves it, not one that
-recolours it.
+**Building a new component:** background `var(--paper)`, border
+`1px solid var(--rule)`, radius `2px`, label in small caps, heading in
+`--font-display`, rows divided by hairlines. Give it a hover state that washes
+it with `--paper-2` or rules it in ink, not one that moves it about.
 
 ---
 
-## 10. The opening halo
+## 10. The opening folio
 
-The first screen leads with proof: who, where, what you build, two actions
-(`See selected work`, and `Email me` once `site.links.email` is set) and a
-written row of three facts (`site.proof`). Beside it, on the right, a
-**knowledge graph draws itself** (`createHalo` in `scenes.ts`) — a nod to the
-owner's research on knowledge-graph retrieval.
+The first screen leads with proof: who, where, what you build, two actions and
+a set row of three facts (`site.proof`). Beside it, a **journal lies open on
+the desk and an evidence graph pops up out of its pages** (`createHalo` in
+`scenes.ts`): small evidence nodes on thin stems, joined by hairlines, feeding
+one oxblood claim at the top — the owner's research, as an object.
 
-- ~30 nodes sit on a loose band (`RX 7.4 × RY 4.5`) round a faceted core with
-  spokes. On desktop `setLayout(false)` squeezes the band into a near-circle
-  (`ring.scale 0.47 × 0.76`) that fits the right half of the frame (`lens[0] 0.5`).
-- **Intro, in three beats:** nodes pop in one after another round the ring
-  (ease-out-back, 0.7s each), then the edges are drawn using
-  `geometry.setDrawRange`, then red-pencil pulses start travelling along them.
-- **Idle:** nodes breathe and turn, the whole ring tilts a few degrees with a
-  slow sine, the camera drifts slightly with the pointer.
-- Line geometry is static. Don't animate line vertex positions every frame:
-  the wobble shader hashes the position, so continuous movement turns the
-  gentle shiver into noise.
-- On portrait screens the halo sits above the text (`lens[1]`) at full width.
+- **Intro, in four beats (about four seconds):** the leaves open from
+  standing to a shallow V; nodes rise on their stems one after another; the
+  claim lifts to the top; links draw in and facts start to travel along them.
+- **Idle:** the folio turns a few degrees with a slow sine; nodes bob; the
+  camera drifts slightly with the pointer. Scrolling away tips it back.
+- Stem and link geometry is rewritten while it grows, with `amp` ≈ 0.002–0.004
+  so the wobble shader stays still.
+- On portrait screens the folio sits above the text (`lens[1]`).
 - The DOM half is CSS-only (`.hero__in`, `rise`, `fade-up`) so it animates
   before any JavaScript loads.
 
-Use this as the pattern for any future "intro" moment: staged, about three
-seconds, then settle into slow idle motion. Never loop the intro.
+Use this as the pattern for any future "intro" moment: staged, a few seconds,
+then settle into slow idle motion. Never loop the intro.
 
-## 11. The projects journey
+**Research pages.** Behind the research journal, loose manuscript pages
+(`createPapers` in `worlds.ts`) with a soft curl fall past the margins like
+leaves: drift down, sway, rock. Their print follows the curl.
 
-Projects are told twice. **`#work` comes first**: case cards on plain paper
-(no set piece), built from `projects` in `content.ts`: one `rank: "featured"`
-project as a tier 1 card with Approach and Result side by side (plus Problem
-when filled in), the `"selected"` ones as tier 2 cards, and the `"more"` ones
-as a written line. Every project needs `context`, `approach` and `result`;
-`result` is the line a skimming reader should remember, so give it a number
-where there is one. **Then the universe** below is the optional flyover: about
-30svh of scroll per world, with Skip always available. The top nav lists it
-under Work.
+## 11. The projects carousel
 
-`#projects` is a tall section with a `position: sticky` viewport. Its scroll
-progress `u` drives the camera through `n + 2` stops (`projectStop` in
-`engine.ts`):
+Selected work is **one carousel** (`ProjectCarousel.tsx`), built from
+`projects` in `content.ts`, featured first. Every project needs `context`,
+`approach`, `result`, a `figure` kind and a `caption`; `result` is the line a
+skimming reader should remember, so give it a number where there is one.
 
-| Stop | Camera | DOM |
-| --- | --- | --- |
-| −1 | Looking down the line of worlds | Section intro |
-| 0 … n−1 | Parked beside one world | That world's card, expanded a little; counter |
-| n | Side-on, all worlds in frame (camera rolled 90° on portrait screens so the line runs top-to-bottom); worlds scale up | "The whole picture" + a name tag on every world |
-
-Cards are DOM (`.pnode` in `.project-layer`), positioned each frame from the
-projected planet positions (`engine.screens`). Hover/focus/tap expands a card
-to description, tags and GitHub link. Clicking a world that isn't the current
-stop flies there.
-
-So that the long section never traps anyone, `ProjectsHud` offers
-**previous / next / See all / Skip**; they dispatch a `project-go` event that
-`Stage` turns into a smooth `scrollTo`. Keep that contract if you rework it.
-
-Adding a project = adding an entry to `projects` in `content.ts`. There are six
-planet shapes in `createUniverse`; a seventh project reuses the first.
+- **Plate** (left; on top below 900px): a `4 / 5` frame holding a small 3D
+  figure of the current project, drawn by `createFigures` in `figures.ts` on
+  its own canvas. Kinds: `phone`, `graph`, `grain`, `chat`, `laptop`. Changing
+  slide turns the old figure out and the new one in. The canvas loads lazily
+  and renders only while on screen.
+- **Slides** (right): a native `scroll-snap` track, so swipe and trackpad just
+  work and the page never stops scrolling. Arrow buttons, a counter, dots and
+  the arrow keys move the same track. Non-current slides fade to 35%.
+- A new figure kind = a maker function in `figures.ts` that fits a ~4-unit
+  box, uses only the engraving materials and has gentle idle motion.
 
 ## 12. Responsive, accessibility, performance
 
 **Responsive.** Two modes, chosen by aspect ratio (`aspect < 1` in the engine,
 `@media (max-aspect-ratio: 1/1), (max-width: 760px)` in CSS): side-by-side, or
 scene-on-top. Test 1440×900, 1024×768 and 375×812.
-Text columns never pass 46vw on desktop (the hero included). The top bar
-folds into Menu below 720px; the hero's proof row stacks into lines below
-1180px. Previewing in a hidden or throttled browser pane pauses or slows the
+Text columns never pass 46vw on desktop (the hero included). The running head
+drops its chapter label and shortens the name below 600px; the carousel
+stacks below 900px; the hero's proof row stacks into lines below 1180px. Previewing in a hidden or throttled browser pane pauses or slows the
 CSS and WebGL intros, so judge motion only in a visible, focused window.
 
 **Accessibility.**
 
 - Every section is real HTML, readable with no JS and no WebGL.
-- The canvas is `aria-hidden`. If WebGL fails, `html.no-3d` shows a plain
-  project grid instead of the journey.
+- Canvases are `aria-hidden`. Without WebGL the page and the carousel still
+  work; only the figures are missing.
 - Everything interactive is a `<button>` or `<a>` with a visible
   `:focus-visible` outline; hover behaviour is mirrored on focus.
 - Minimum hit target 44px (`2.75rem`).
@@ -681,7 +671,7 @@ CSS and WebGL intros, so judge motion only in a visible, focused window.
 - DPR is capped at 1.75 and drops to 1 if frames stay slow.
 - No post-processing, no shadows, no lights, no textures.
 - Don't put `filter` or `backdrop-filter` on large or frequently repainted
-  elements. `url(#sketch)` is for small static borders.
+  elements.
 - Don't run per-frame layout reads (`getBoundingClientRect`) — `Stage`
   measures on resize only.
 
@@ -712,8 +702,8 @@ lineMat({ amp }))`.
 Before calling a change done:
 
 - [ ] Looks right in **light and dark**, with no dark-specific CSS added.
-- [ ] No glow, blur-shadow, gradient lighting, or non-sketch material.
-- [ ] Headings serif, labels handwritten, one accent word per heading.
+- [ ] No glow, blur-shadow, gradient lighting, hatching in CSS, or non-engraving 3D material.
+- [ ] Headings serif, labels in small caps, one accent word per heading.
 - [ ] Text never overlaps the 3D subject at 1440×900, 1024×768, 375×812.
 - [ ] New 3D uses `fill` / `prop` / `hull` / `edges` and passes both colours.
 - [ ] New set piece is deterministic, allocates nothing per frame, has idle
